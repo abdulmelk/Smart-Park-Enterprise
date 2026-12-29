@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load i18n %}{% load core_tags %}
+{% block title %}{% trans 'أسعار الصرف' %}{% endblock %}
+{% block content %}
+<h1 class="mb-3">{% trans 'أسعار الصرف' %}</h1>
+<div class="row g-3 mb-3">
+  <div class="col-12 col-lg-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h6">{% trans 'سعر الصرف الحالي (يظهر للجميع)' %}</h2>
+    {% if rate %}<div class="stat-value">1 {% trans 'دولار أمريكي' %}</div><div class="stat-value" style="font-size:1.4rem">= <bdi>{{ rate.rate|rate_num }}</bdi> {% trans 'ليرة سورية' %}</div>
+      <div class="stat-sub mt-2">{% trans 'آخر تحديث:' %} <bdi>{{ rate.created_at|date:"Y-m-d H:i" }}</bdi>{% if rate.created_by %} · {{ rate.created_by }}{% endif %}{% if rate.note %}<br>{{ rate.note }}{% endif %}</div>
+    {% else %}<div class="text-danger">{% trans 'لم يتم تحديد سعر الصرف بعد. تظهر المبالغ بالليرة السورية فقط حتى يُحدَّد.' %}</div>{% endif %}
+    <hr><div class="stat-sub">{% trans 'كل المبالغ في النظام تُحفظ بالليرة السورية وتُعرض مع ما يقابلها بالدولار الأمريكي حسب هذا السعر. عند الدفع يُحفظ السعر المستخدم مع الدفعة والفاتورة.' %}</div>
+  </div></div></div>
+  <div class="col-12 col-lg-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h6">{% trans 'محوّل العملات' %}</h2>
+    <form method="get">
+      <div class="row g-2">{% for f in convert_form %}<div class="col-6"><label class="form-label">{{ f.label }}</label>{{ f }}{% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>{% endfor %}</div>
+      <button class="btn btn-primary mt-3" type="submit" data-no-loading {% if not rate %}disabled{% endif %}>{% trans 'تحويل' %}</button>
+    </form>
+    {% if result %}<div class="surface-soft mt-3 p-3 rounded-3"><div class="fw-semibold">{{ result.syp|money_plain_syp }}</div><div class="text-muted">{{ result.usd|money_plain_usd }}</div></div>{% endif %}
+  </div></div></div>
+  <div class="col-12 col-lg-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h6">{% trans 'تحديث سعر الصرف' %}</h2>
+    {% if can_edit %}
+    <form method="post" data-confirm="{% trans 'تأكيد تحديث سعر الصرف؟ سيُطبَّق على كل العمليات الجديدة.' %}">{% csrf_token %}
+      {% if rate_form.non_field_errors %}<div class="alert alert-danger">{% for e in rate_form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+      {% for f in rate_form %}<div class="mb-3"><label class="form-label">{{ f.label }}</label>{{ f }}{% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>{% endfor %}
+      <button class="btn btn-success" type="submit">{% trans 'حفظ سعر الصرف' %}</button>
+    </form>
+    {% else %}<div class="text-muted small">{% trans 'يمكن لمدير النظام أو المدير فقط تحديث سعر الصرف.' %}</div>{% endif %}
+  </div></div></div>
+</div>
+<div class="card"><div class="card-header">{% trans 'سجل أسعار الصرف' %}</div><div class="table-responsive"><table class="table mb-0">
+  <thead><tr><th>{% trans 'التاريخ' %}</th><th>{% trans 'سعر الصرف (ليرة سورية لكل 1 دولار أمريكي)' %}</th><th>{% trans 'بواسطة' %}</th><th>{% trans 'ملاحظة' %}</th></tr></thead>
+  <tbody>{% for h in history %}<tr><td><bdi>{{ h.created_at|date:"Y-m-d H:i" }}</bdi></td><td><bdi>{{ h.rate|rate_num }}</bdi> {% if forloop.first %}<span class="pill pill-success">{% trans 'الحالي' %}</span>{% endif %}</td><td>{{ h.created_by|default:"—" }}</td><td>{{ h.note|default:"—" }}</td></tr>
+  {% empty %}<tr><td colspan="4" class="text-center text-muted py-4">{% trans 'لا يوجد سجل بعد.' %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% load static i18n %}{% get_current_language as LANG %}{% get_current_language_bidi as BIDI %}<!doctype html>
+<html lang="{{ LANG }}" dir="{% if BIDI %}rtl{% else %}ltr{% endif %}" data-bs-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>{% block title %}{% trans 'بوابة العملاء' %}{% endblock %} | SmartPark Enterprise</title>
+<script>(function(){try{var t=localStorage.getItem('sp-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-bs-theme',t);}catch(e){document.documentElement.setAttribute('data-bs-theme','light');}})();</script>
+<link rel="stylesheet" href="{% static 'vendor/fonts.css' %}">
+<link rel="stylesheet" href="{% if BIDI %}{% static 'vendor/bootstrap.rtl.min.css' %}{% else %}{% static 'vendor/bootstrap.min.css' %}{% endif %}">
+<link rel="stylesheet" href="{% static 'vendor/bootstrap-icons.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/app.css' %}?v=20261222-ui2-hero-image">
+</head>
+<body class="portal-body">
+{% block content %}{% endblock %}
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script>
+(function(){var b=document.getElementById('portalThemeToggle');if(!b)return;function paint(){var d=document.documentElement.getAttribute('data-bs-theme')==='dark';b.innerHTML=d?'<i class="bi bi-sun"></i>':'<i class="bi bi-moon-stars"></i>';b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');}paint();b.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-bs-theme')==='dark';var t=d?'light':'dark';document.documentElement.setAttribute('data-bs-theme',t);try{localStorage.setItem('sp-theme',t);}catch(e){}paint();});})();
+</script>
+{% block extra_js %}{% endblock %}
+</body></html>

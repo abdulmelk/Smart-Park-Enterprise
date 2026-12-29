@@ -1,0 +1,42 @@
+{% extends "portal/base.html" %}{% load i18n %}{% load core_tags %}{% block title %}{{ facility.name }}{% endblock %}
+{% block content %}
+<div class="portal-page">
+  {% include "portal/partials/nav.html" %}
+  <main class="portal-container portal-inner">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="sp-brand p-0"><span class="sp-logo">P</span><span>SmartPark — {% trans 'بوابة العملاء' %}</span></div>
+    <form method="post" action="{% url 'portal_logout' %}">{% csrf_token %}<button class="btn btn-outline-secondary btn-sm" type="submit">{% trans 'تسجيل الخروج' %}</button></form>
+  </div>
+  <div class="mb-3"><a class="small" href="{% url 'portal_facilities' %}">← {% trans 'تصفح المواقف' %}</a>
+    <h1 class="h5 mt-1 mb-0">{{ facility.name }}</h1>
+    {% if facility.address %}<div class="text-muted small">{{ facility.address }}</div>{% endif %}</div>
+
+  <div class="card mb-3"><div class="card-header">{% trans 'التسعير' %}</div>
+    {% if rule %}<div class="table-responsive"><table class="table mb-0"><tbody>
+      <tr><th>{% trans 'سعر الساعة' %}</th><td>{{ rule.hourly_rate|money }}</td></tr>
+      <tr><th>{% trans 'السعر اليومي (سقف 24 ساعة)' %}</th><td>{{ rule.daily_rate|money }}</td></tr>
+      <tr><th>{% trans 'فترة السماح (دقيقة)' %}</th><td>{{ rule.grace_period_minutes }}</td></tr>
+      <tr><th>{% trans 'الحد الأدنى للرسوم' %}</th><td>{{ rule.minimum_fee|money }}</td></tr>
+    </tbody></table></div>
+    {% else %}<div class="card-body text-muted">{% trans 'الأسعار غير محددة لهذا الموقف.' %}</div>{% endif %}
+  </div>
+
+  {% if rule %}
+  <div class="card mb-3"><div class="card-header">{% trans 'تقدير التكلفة' %}</div><div class="card-body">
+    <form method="get" class="row g-2 align-items-end mb-3">
+      <div class="col-auto"><label class="form-label">{% trans 'المدة' %}</label>
+        <select name="hours" class="form-select">{% for h in hours_choices %}<option value="{{ h }}" {% if h == hours %}selected{% endif %}>{{ h }} h</option>{% endfor %}</select></div>
+      <div class="col-auto"><button class="btn btn-outline-secondary" type="submit">{% trans 'عرض' %}</button></div>
+    </form>
+    {% if estimate %}{% include "partials/fee_breakdown.html" with bd=estimate %}{% endif %}
+  </div></div>
+  {% endif %}
+
+  <div class="card"><div class="card-header">{% trans 'الإشغال' %}</div><div class="table-responsive"><table class="table mb-0">
+    <thead><tr><th>{% trans 'المستوى' %}</th><th>{% trans 'الإجمالي' %}</th><th>{% trans 'متاح' %}</th><th>{% trans 'مشغول' %}</th><th>{% trans 'محجوز' %}</th><th>{% trans 'صيانة' %}</th><th>{% trans 'الإشغال' %}</th></tr></thead>
+    <tbody>{% for l in levels %}<tr><td>{{ l.level.name }}</td><td>{{ l.total }}</td><td>{{ l.counts.available }}</td><td>{{ l.counts.occupied }}</td><td>{{ l.counts.reserved }}</td><td>{{ l.counts.maintenance }}</td><td>{% if l.total %}<bdi>{{ l.pct }}%</bdi>{% else %}—{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="7" class="text-center text-muted py-4">{% trans 'لا توجد مستويات لهذا الموقف.' %}</td></tr>{% endfor %}</tbody>
+  </table></div></div>
+</main>
+</div>
+{% endblock %}

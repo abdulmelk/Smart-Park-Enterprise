@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 no-print"><h1>{{ title }}</h1>
+  <div class="d-flex gap-2">{% if valid %}<a class="btn btn-outline-success" href="?{{ request.GET.urlencode }}{% if request.GET %}&{% endif %}export=csv"><i class="bi bi-filetype-csv"></i> {% trans 'تصدير CSV' %}</a>{% endif %}
+  <button class="btn btn-outline-secondary" onclick="window.print()" data-no-loading><i class="bi bi-printer"></i> {% trans 'طباعة' %}</button></div></div>
+<div class="print-only mb-3"><h2 class="h4">{{ title }}</h2><div class="small">SmartPark Enterprise · {{ user.get_full_name|default:user.username }} · <bdi>{{ generated_at|date:"Y-m-d H:i" }}</bdi></div>{% if filters_text %}<div class="small">{{ filters_text }}</div>{% endif %}</div>
+{% if form.fields %}<form method="get" class="card card-body mb-3 no-print"><div class="row g-2 align-items-end">
+  {% for f in form %}<div class="col-6 col-md-3"><label class="form-label">{{ f.label }}</label>{{ f }}</div>{% endfor %}
+  <div class="col-auto"><button class="btn btn-outline-secondary" type="submit" data-no-loading>{% trans 'عرض' %}</button></div></div></form>{% endif %}
+{% if not valid %}<div class="alert alert-danger">{% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}{% for f in form %}{% for e in f.errors %}<div>{{ f.label }}: {{ e }}</div>{% endfor %}{% endfor %}</div>{% else %}
+{% if report.truncated %}<div class="alert alert-warning no-print"><i class="bi bi-exclamation-triangle"></i> {% trans 'تم عرض أول الصفوف فقط. صدّر CSV للحصول على كل البيانات.' %}</div>{% endif %}
+<div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
+  <thead><tr>{% for h in report.headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for r in report.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+  {% empty %}<tr><td colspan="20"><div class="empty-state"><i class="bi bi-inbox"></i>{% trans 'لا توجد بيانات ضمن هذه الفلاتر.' %}</div></td></tr>{% endfor %}</tbody>
+  {% if report.totals and report.rows %}<tfoot><tr class="fw-bold">{% for c in report.totals %}<td>{{ c }}</td>{% endfor %}</tr></tfoot>{% endif %}
+</table></div></div>{% endif %}
+{% endblock %}

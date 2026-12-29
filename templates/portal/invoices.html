@@ -1,0 +1,35 @@
+{% extends "portal/base.html" %}{% load i18n %}{% load core_tags %}
+{% block title %}{% trans 'فواتيري ومدفوعاتي' %}{% endblock %}
+{% block content %}
+<div class="portal-page">
+  {% include "portal/partials/nav.html" %}
+  <main class="portal-container portal-inner">
+  <div class="card"><div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="sp-brand p-0"><span class="sp-logo">P</span><span>SmartPark — {% trans 'بوابة العملاء' %}</span></div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'portal_home' %}"><i class="bi bi-house"></i> {% trans 'الرئيسية' %}</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'portal_sessions' %}"><i class="bi bi-clock-history"></i> {% trans 'جلساتي' %}</a>
+        <form method="post" action="{% url 'portal_logout' %}">{% csrf_token %}<button class="btn btn-outline-secondary btn-sm" type="submit">{% trans 'تسجيل الخروج' %}</button></form>
+      </div>
+    </div>
+    <h1 class="h5 mb-3">{% trans 'فواتيري ومدفوعاتي' %}</h1>
+    <div class="table-responsive"><table class="table align-middle">
+      <thead><tr><th>{% trans 'رقم الفاتورة' %}</th><th>{% trans 'تاريخ الإصدار' %}</th><th>{% trans 'الإجمالي' %}</th><th>{% trans 'المرجع' %}</th><th>{% trans 'وقت الدفع' %}</th><th>{% trans 'حالة الدفع' %}</th></tr></thead>
+      <tbody>{% for inv in invoices %}
+        <tr>
+          <td><span class="ltr">{{ inv.invoice_number }}</span></td>
+          <td class="ltr">{{ inv.issue_date|date:"Y-m-d" }}</td>
+          <td>{{ inv.total_amount|money }}</td>
+          <td><span class="ltr">{{ inv.payment.reference_number }}</span></td>
+          <td class="ltr">{{ inv.payment.paid_at|date:"Y-m-d H:i"|default:"—" }}</td>
+          <td>{{ inv.payment.get_status_display }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-center text-muted py-4">{% trans 'لا توجد فواتير.' %}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </div></div>
+</main>
+</div>
+{% endblock %}

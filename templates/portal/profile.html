@@ -1,0 +1,49 @@
+{% extends "portal/base.html" %}{% load i18n %}
+{% block title %}{% trans 'الملف الشخصي' %}{% endblock %}
+{% block content %}
+<div class="portal-page">
+  {% include "portal/partials/nav.html" %}
+  <main class="portal-container portal-inner">
+  <div class="card"><div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="sp-brand p-0"><span class="sp-logo">P</span><span>SmartPark — {% trans 'بوابة العملاء' %}</span></div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'portal_home' %}"><i class="bi bi-house"></i> {% trans 'الرئيسية' %}</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'portal_password' %}"><i class="bi bi-key"></i> {% trans 'تغيير كلمة المرور' %}</a>
+        <form method="post" action="{% url 'portal_logout' %}">{% csrf_token %}<button class="btn btn-outline-secondary btn-sm" type="submit">{% trans 'تسجيل الخروج' %}</button></form>
+      </div>
+    </div>
+    <h1 class="h5 mb-3">{% trans 'الملف الشخصي' %}</h1>
+    {% for m in messages %}<div class="alert alert-{{ m.tags|default:'info' }}">{{ m }}</div>{% endfor %}
+    {% if customer %}
+    <form method="post" action="">{% csrf_token %}
+      {% if profile_form.non_field_errors %}<div class="alert alert-danger">{{ profile_form.non_field_errors }}</div>{% endif %}
+      <div class="mb-2"><label class="form-label">{{ profile_form.full_name.label }}</label>{{ profile_form.full_name }}
+        {% if profile_form.full_name.errors %}<div class="text-danger small">{{ profile_form.full_name.errors }}</div>{% endif %}</div>
+      <div class="mb-2"><label class="form-label">{{ profile_form.phone.label }}</label>{{ profile_form.phone }}
+        {% if profile_form.phone.errors %}<div class="text-danger small">{{ profile_form.phone.errors }}</div>{% endif %}</div>
+      <div class="mb-3"><label class="form-label">{{ profile_form.email.label }}</label>{{ profile_form.email }}
+        {% if profile_form.email.errors %}<div class="text-danger small">{{ profile_form.email.errors }}</div>{% endif %}</div>
+      <button class="btn btn-primary" type="submit" name="submit_profile" value="1">{% trans 'حفظ التغييرات' %}</button>
+    </form>
+  </div></div>
+  <div class="card mt-3"><div class="card-header fw-semibold">{% trans 'سياراتي' %}</div>
+    <div class="table-responsive"><table class="table mb-0 align-middle">
+      <thead><tr><th>{% trans 'اللوحة' %}</th><th>{% trans 'النوع' %}</th></tr></thead>
+      <tbody>{% for v in vehicles %}<tr><td><span class="ltr">{{ v.plate_number }}</span></td><td>{{ v.get_vehicle_type_display }}</td></tr>
+      {% empty %}<tr><td colspan="2" class="text-center text-muted py-3">{% trans 'لا توجد سيارات.' %}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <div class="card-body border-top">
+      <form method="post" action="" class="row g-2 align-items-end">{% csrf_token %}
+        <div class="col-sm-5"><label class="form-label">{{ vehicle_form.plate_number.label }}</label>{{ vehicle_form.plate_number }}
+          {% if vehicle_form.plate_number.errors %}<div class="text-danger small">{{ vehicle_form.plate_number.errors }}</div>{% endif %}</div>
+        <div class="col-sm-4"><label class="form-label">{{ vehicle_form.vehicle_type.label }}</label>{{ vehicle_form.vehicle_type }}
+          {% if vehicle_form.vehicle_type.errors %}<div class="text-danger small">{{ vehicle_form.vehicle_type.errors }}</div>{% endif %}</div>
+        <div class="col-sm-3"><button class="btn btn-outline-primary w-100" type="submit" name="submit_vehicle" value="1">{% trans 'إضافة سيارة' %}</button></div>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+</main>
+</div>
+{% endblock %}

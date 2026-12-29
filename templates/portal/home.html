@@ -1,0 +1,48 @@
+{% extends "portal/base.html" %}{% load i18n %}{% get_current_language_bidi as BIDI %}{% block title %}{% trans 'لوحة العميل' %}{% endblock %}
+{% block content %}
+<div class="portal-page">
+  {% include "portal/partials/nav.html" %}
+  <main class="portal-container">
+    {% for m in messages %}<div class="alert alert-{{ m.tags|default:'info' }} portal-alert">{{ m }}</div>{% endfor %}
+    <section class="portal-hero portal-hero-v3" aria-labelledby="portal-hero-title">
+      <div class="portal-hero-v3-visual" aria-hidden="true">
+        <span class="portal-hero-v3-image-tag"><i class="bi bi-geo-alt-fill"></i> SmartPark Enterprise</span>
+        <span class="portal-hero-v3-image-shade"></span>
+      </div>
+      <div class="portal-hero-v3-content">
+        <span class="portal-hero-brand">SmartPark Enterprise</span>
+        <h1 id="portal-hero-title">
+          <span class="portal-hero-v3-greeting">{% trans 'مرحباً بعودتك' %}{% if BIDI %}،{% else %},{% endif %}</span>
+          <bdi class="portal-hero-v3-name">{% if customer %}{{ customer.full_name }}{% else %}{{ user.username }}{% endif %}</bdi>
+        </h1>
+        <p>{% trans 'كل ما تحتاجه لركن سيارتك وإدارة حجوزاتك، في مكان واحد.' %}</p>
+        <div class="portal-hero-actions">
+          <a class="btn portal-btn-light" href="{% url 'portal_facilities' %}"><i class="bi bi-search"></i> {% trans 'استكشف المواقف' %}</a>
+          <a class="btn portal-btn-glass" href="{% url 'portal_reservation_create' %}"><i class="bi bi-calendar-plus"></i> {% trans 'احجز الآن' %}</a>
+        </div>
+        <div class="portal-hero-v3-benefits">
+          <span><i class="bi bi-shield-check"></i> {% trans 'حجوزات آمنة وسهلة' %}</span>
+          <span><i class="bi bi-lightning-charge"></i> {% trans 'إدارة سريعة' %}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="portal-section-head"><div><span class="portal-section-kicker">YOUR SPACE</span><h2>{% trans 'الوصول السريع' %}</h2><p>{% trans 'اختر الخدمة التي تريدها للمتابعة.' %}</p></div></section>
+    <section class="portal-quick-grid">
+      <a class="portal-quick-card quick-blue" href="{% url 'portal_facilities' %}"><span class="quick-icon"><i class="bi bi-buildings"></i></span><span class="quick-title">{% trans 'تصفح المواقف' %}</span><span class="quick-desc">{% trans 'اكتشف المواقع والأماكن المتاحة' %}</span><i class="bi bi-arrow-up-left quick-arrow"></i></a>
+      <a class="portal-quick-card quick-teal" href="{% url 'portal_reservation_create' %}"><span class="quick-icon"><i class="bi bi-calendar2-plus"></i></span><span class="quick-title">{% trans 'حجز جديد' %}</span><span class="quick-desc">{% trans 'احجز مكانك بخطوات بسيطة' %}</span><i class="bi bi-arrow-up-left quick-arrow"></i></a>
+      <a class="portal-quick-card quick-violet" href="{% url 'portal_reservations' %}"><span class="quick-icon"><i class="bi bi-calendar-check"></i></span><span class="quick-title">{% trans 'حجوزاتي' %}</span><span class="quick-desc">{% trans 'تابع مواعيد وحالة حجوزاتك' %}</span><i class="bi bi-arrow-up-left quick-arrow"></i></a>
+      <a class="portal-quick-card quick-amber" href="{% url 'portal_invoices' %}"><span class="quick-icon"><i class="bi bi-receipt"></i></span><span class="quick-title">{% trans 'فواتيري' %}</span><span class="quick-desc">{% trans 'راجع الفواتير والمدفوعات' %}</span><i class="bi bi-arrow-up-left quick-arrow"></i></a>
+    </section>
+
+    <div class="portal-content-grid">
+      <section class="portal-panel"><div class="portal-panel-head"><div><span class="portal-section-kicker">MY VEHICLES</span><h2>{% trans 'سياراتي' %}</h2></div><a class="portal-text-link" href="{% url 'portal_profile' %}">{% trans 'إدارة السيارات' %} <i class="bi bi-arrow-left"></i></a></div>
+        {% for v in vehicles %}<div class="portal-vehicle-row"><span class="vehicle-icon"><i class="bi bi-car-front-fill"></i></span><div class="vehicle-info"><strong>{{ v.get_vehicle_type_display }}</strong><small>{% trans 'رقم اللوحة' %}</small></div><bdi class="vehicle-plate">{{ v.plate_number }}</bdi></div>
+        {% empty %}<div class="portal-empty-inline"><i class="bi bi-car-front"></i><span>{% trans 'لم تضف سيارة إلى حسابك بعد.' %}</span><a href="{% url 'portal_profile' %}">{% trans 'إضافة سيارة' %}</a></div>{% endfor %}
+      </section>
+      <aside class="portal-tip-card"><span class="tip-icon"><i class="bi bi-lightbulb"></i></span><span class="portal-section-kicker">SMART TIP</span><h3>{% trans 'وفّر وقتك' %}</h3><p>{% trans 'احجز مكان الوقوف مسبقاً لتصل وأنت مطمئن أن مكانك بانتظارك.' %}</p><a href="{% url 'portal_reservation_create' %}">{% trans 'ابدأ الحجز' %} <i class="bi bi-arrow-left"></i></a></aside>
+    </div>
+    <footer class="portal-footer"><span>© {% now "Y" %} SmartPark Enterprise</span><span>{% trans 'تنقّل أسهل. موقف أذكى.' %}</span></footer>
+  </main>
+</div>
+{% endblock %}

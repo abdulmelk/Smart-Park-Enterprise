@@ -1,0 +1,1254 @@
+/* SmartPark design system: soft light shell, floating sidebar, rounded cards, calm green accent */
+:root{
+  --sp-bg:#dedfe2; --sp-shell:#f3f3f4; --sp-card:#fff; --sp-line:#ebebed; --sp-text:#1d1f23; --sp-muted:#7b7f87;
+  --sp-green:#5fbf7a; --sp-green-soft:#e3f5e7; --sp-green-ink:#2c9a4c; --sp-red-soft:#fde8e8; --sp-red-ink:#d24545;
+  --sp-amber-soft:#fff3d6; --sp-amber-ink:#a8730a; --sp-blue-soft:#e4effd; --sp-blue-ink:#2f6fbd; --sp-gray-soft:#ececee; --sp-gray-ink:#5d6168;
+  --bs-primary:#1d1f23; --bs-primary-rgb:29,31,35; --bs-link-color:#1d1f23; --bs-link-hover-color:#000;
+  --bs-body-bg:var(--sp-shell); --bs-body-color:var(--sp-text); --bs-border-color:var(--sp-line);
+  --bs-border-radius:.8rem; --bs-border-radius-lg:1.1rem;
+}
+/* ---------------------------------------------------------------------------
+   Semantic design tokens (UI 1.1) — Light values only, identical to the
+   current appearance. Components consume these; the future Dark theme (UI 1.2)
+   will redefine them under [data-bs-theme="dark"] without touching components.
+--------------------------------------------------------------------------- */
+:root{
+  /* surfaces */
+  --sp-page-bg:var(--sp-bg);
+  --sp-shell-bg:var(--sp-shell);
+  --sp-surface:var(--sp-card);
+  --sp-surface-raised:#fff;
+  --sp-surface-soft:#f6f6f7;
+  --sp-surface-sunken:#fcfcfd;
+  --sp-active-bg:#f1f1f3;
+  --sp-sidebar-bg:var(--sp-surface-raised);
+  /* text */
+  --sp-ink:var(--sp-text);
+  --sp-ink-muted:var(--sp-muted);
+  --sp-ink-soft:#5b6068;
+  --sp-on-accent:#fff;
+  /* borders */
+  --sp-border:var(--sp-line);
+  --sp-border-subtle:#e0e1e5;
+  --sp-border-strong:#d9dade;
+  /* brand & interaction */
+  --sp-accent:var(--sp-green);
+  --sp-accent-hover:#2e8f47;
+  --sp-accent-soft:var(--sp-green-soft);
+  --sp-accent-ink:var(--sp-green-ink);
+  --sp-primary-btn:var(--sp-text);
+  --sp-primary-btn-hover:#000;
+  --sp-focus-ring:rgba(95,191,122,.18);
+  /* status (soft background + readable ink) */
+  --sp-success-soft:var(--sp-green-soft); --sp-success-ink:var(--sp-green-ink);
+  --sp-danger-soft:var(--sp-red-soft); --sp-danger-ink:var(--sp-red-ink);
+  --sp-warning-soft:var(--sp-amber-soft); --sp-warning-ink:var(--sp-amber-ink);
+  --sp-info-soft:var(--sp-blue-soft); --sp-info-ink:var(--sp-blue-ink);
+  --sp-neutral-soft:var(--sp-gray-soft); --sp-neutral-ink:var(--sp-gray-ink);
+  /* effects */
+  --sp-shadow-shell:0 8px 30px rgba(20,24,31,.06);
+  --sp-shadow-card:0 1px 2px rgba(20,24,31,.03);
+  --sp-shadow-pop:0 8px 24px rgba(20,24,31,.08);
+  --sp-shadow-tile:0 4px 10px rgba(20,24,31,.1);
+  --sp-focus-shadow:0 0 0 .2rem var(--sp-focus-ring);
+  --sp-selected-ring:rgba(29,31,35,.35);
+  /* charts (single source of truth; dashboard.js consumes them from UI 1.5) */
+  --sp-chart-accent:var(--sp-green);
+  --sp-chart-accent-soft:rgba(95,191,122,.35);
+  --sp-chart-occupancy:#e5604d;
+  --sp-chart-grid:#f0f0f2;
+  --sp-chart-tick:var(--sp-muted);
+  --sp-chart-available:var(--sp-green);
+  --sp-chart-occupied:#e5604d;
+  --sp-chart-reserved:#f0a04b;
+  --sp-chart-maintenance:#aab0b8;
+}
+/* ---------------------------------------------------------------------------
+   Dark theme (UI 1.2) — redefines the semantic tokens under [data-bs-theme="dark"].
+   Components keep consuming the same tokens; Light values above are untouched.
+--------------------------------------------------------------------------- */
+[data-bs-theme="dark"]{
+  /* primitives consumed directly by components */
+  --sp-line:#33363d;
+  --sp-muted:#9aa0a8;
+  /* surfaces */
+  --sp-page-bg:#101114;
+  --sp-shell-bg:#17181c;
+  --sp-surface:#1f2126;
+  --sp-surface-raised:#26282f;
+  --sp-surface-soft:#2a2c33;
+  --sp-surface-sunken:#1a1c20;
+  --sp-active-bg:#2e3138;
+  --sp-sidebar-bg:var(--sp-surface-raised);
+  /* text */
+  --sp-ink:#e8eaed;
+  --sp-ink-muted:#9aa0a8;
+  --sp-ink-soft:#b6bcc4;
+  --sp-on-accent:#fff;
+  /* borders */
+  --sp-border:#33363d;
+  --sp-border-subtle:#3a3d45;
+  --sp-border-strong:#454952;
+  /* brand & interaction */
+  --sp-accent:#6fca8b;
+  --sp-accent-hover:#57b876;
+  --sp-accent-soft:rgba(111,202,139,.16);
+  --sp-accent-ink:#8bdca4;
+  --sp-primary-btn:#e8eaed;
+  --sp-primary-btn-hover:#fff;
+  --sp-focus-ring:rgba(111,202,139,.28);
+  /* status (translucent soft + readable ink on dark) */
+  --sp-success-soft:rgba(95,191,122,.16); --sp-success-ink:#7fd698;
+  --sp-danger-soft:rgba(217,71,58,.2); --sp-danger-ink:#f0857a;
+  --sp-warning-soft:rgba(224,138,30,.2); --sp-warning-ink:#f0b35e;
+  --sp-info-soft:rgba(47,111,189,.24); --sp-info-ink:#8ab4ea;
+  --sp-neutral-soft:rgba(138,144,153,.2); --sp-neutral-ink:#b9bec5;
+  /* effects */
+  --sp-shadow-shell:0 8px 30px rgba(0,0,0,.45);
+  --sp-shadow-card:0 1px 2px rgba(0,0,0,.4);
+  --sp-shadow-pop:0 8px 24px rgba(0,0,0,.5);
+  --sp-shadow-tile:0 4px 10px rgba(0,0,0,.45);
+  --sp-focus-shadow:0 0 0 .2rem var(--sp-focus-ring);
+  --sp-selected-ring:rgba(232,234,237,.5);
+  /* charts */
+  --sp-chart-accent:#6fca8b;
+  --sp-chart-accent-soft:rgba(111,202,139,.3);
+  --sp-chart-occupancy:#e5604d;
+  --sp-chart-grid:#2a2d33;
+  --sp-chart-tick:#9aa0a8;
+  --sp-chart-available:#6fca8b;
+  --sp-chart-occupied:#e5604d;
+  --sp-chart-reserved:#f0a04b;
+  --sp-chart-maintenance:#8a9099;
+  /* Bootstrap-facing variables (pinned to light values in :root) must follow the theme */
+  --bs-body-bg:var(--sp-shell-bg);
+  --bs-body-color:var(--sp-ink);
+  --bs-border-color:var(--sp-border);
+  --bs-primary:#e8eaed;
+  --bs-primary-rgb:232,234,237;
+  --bs-link-color:#c9cdd3;
+  --bs-link-hover-color:#fff;
+}
+/* Dark-only component fixes: hardcoded light values that would be unreadable on dark surfaces. */
+[data-bs-theme="dark"] .btn-primary{--bs-btn-color:#17181b;--bs-btn-hover-color:#17181b;--bs-btn-active-color:#17181b}
+[data-bs-theme="dark"] .btn-outline-primary{--bs-btn-hover-color:#17181b}
+[data-bs-theme="dark"] .btn-outline-secondary{--bs-btn-color:#c9cdd3}
+[data-bs-theme="dark"] .alert-success{color:var(--sp-success-ink)}
+[data-bs-theme="dark"] .alert-danger{color:var(--sp-danger-ink)}
+[data-bs-theme="dark"] .alert-warning{color:var(--sp-warning-ink)}
+[data-bs-theme="dark"] .alert-info{color:var(--sp-info-ink)}
+[data-bs-theme="dark"] .sp-nav .nav-link{color:#c9cdd3}
+[data-bs-theme="dark"] .sp-nav .nav-link i{color:#9aa0a8}
+[data-bs-theme="dark"] .form-label{color:var(--sp-ink-muted)}
+[data-bs-theme="dark"] a.chip:hover{background:var(--sp-active-bg)}
+[data-bs-theme="dark"] .table-hover>tbody>tr:hover>*{--bs-table-hover-bg:var(--sp-active-bg)}
+[data-bs-theme="dark"] .sp-crumbs .text-dark{color:var(--sp-ink)}
+/* Printing stays light even in dark mode (light text would be invisible on paper). */
+@media print{
+  [data-bs-theme="dark"]{
+    --sp-ink:#1d1f23; --sp-ink-muted:#7b7f87; --sp-ink-soft:#5b6068; --sp-muted:#7b7f87;
+    --sp-line:#ebebed; --sp-border:#ebebed; --sp-surface:#fff; --sp-surface-raised:#fff;
+    --sp-surface-soft:#f6f6f7; --sp-active-bg:#f1f1f3;
+  }
+}
+html[lang=ar] body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif}
+html[lang=en] body{font-family:"Inter","Cairo","Segoe UI",sans-serif}
+body{background:var(--sp-page-bg);padding:14px;font-size:.93rem;color:var(--sp-ink)}
+.sp-shell{display:flex;gap:14px;background:var(--sp-shell-bg);border-radius:30px;padding:12px;min-height:calc(100vh - 28px);box-shadow:var(--sp-shadow-shell)}
+.sp-sidebar{width:236px;flex:0 0 auto;background:var(--sp-sidebar-bg);border-radius:22px;padding:16px 12px;position:sticky;top:26px;align-self:flex-start;max-height:calc(100vh - 52px);overflow-y:auto;display:flex;flex-direction:column;transition:width .2s}
+.sp-brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.02rem;padding:.2rem .5rem 1rem}
+.sp-logo{width:30px;height:30px;border-radius:9px;background:var(--sp-text);color:var(--sp-on-accent);display:grid;place-items:center;font-size:1rem;font-weight:700;font-family:Inter,sans-serif}
+.sp-collapse{margin-inline-start:auto;border:1px solid var(--sp-line);background:var(--sp-surface-raised);border-radius:8px;width:26px;height:26px;display:grid;place-items:center;color:var(--sp-muted);padding:0}
+.sp-nav{list-style:none;padding:0;margin:0}
+.sp-nav .nav-link{display:flex;align-items:center;gap:.65rem;color:#3b3f46;border-radius:12px;padding:.5rem .7rem;font-size:.9rem}
+.sp-nav .nav-link i{font-size:1.05rem;color:#6a6f78;width:1.2rem;text-align:center}
+.sp-nav .nav-link:hover{background:var(--sp-surface-soft)}
+.sp-nav .nav-link.active{background:var(--sp-active-bg);font-weight:600}.sp-nav .nav-link.active i{color:var(--sp-ink)}
+.nav-section{font-size:.7rem;letter-spacing:.04em;color:#a2a6ad;margin:1.1rem .7rem .35rem;text-transform:uppercase}
+.sp-side-bottom{margin-top:auto;padding-top:1rem;border-top:1px solid var(--sp-line)}
+.sp-shell.collapsed .sp-sidebar{width:68px}
+.sp-shell.collapsed .sp-sidebar .label,.sp-shell.collapsed .sp-sidebar .nav-section,.sp-shell.collapsed .sp-brand .name{display:none}
+.sp-shell.collapsed .sp-nav .nav-link{justify-content:center}
+.sp-main{flex:1;min-width:0;padding:10px 14px 14px}
+.sp-top{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.1rem}
+.sp-top .grow{flex:1;min-width:0}
+.sp-crumbs{font-size:.82rem;color:var(--sp-muted)}.sp-crumbs a{color:var(--sp-muted);text-decoration:none}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--sp-surface-raised);border:1px solid var(--sp-line);border-radius:12px;padding:.38rem .75rem;font-size:.82rem;color:var(--sp-ink);text-decoration:none;white-space:nowrap}
+a.chip:hover{background:#fafafa}
+.lang-switch{display:inline-flex;background:var(--sp-surface-raised);border:1px solid var(--sp-line);border-radius:12px;padding:2px}
+.lang-switch button{border:0;background:transparent;border-radius:9px;padding:.28rem .65rem;font-size:.78rem;font-weight:600;color:var(--sp-muted)}
+.lang-switch button.active{background:var(--sp-text);color:var(--sp-on-accent)}
+main h1{font-size:1.7rem;font-weight:500;color:var(--sp-ink-soft);margin:0}
+main h1.h4,main h1.h5{font-size:1.7rem}
+.card{background:var(--sp-surface);border:1px solid var(--sp-line);border-radius:20px;box-shadow:var(--sp-shadow-card)}
+.card-header{background:transparent;border-bottom:1px solid var(--sp-line);font-weight:600}
+.card-title,.card h2.h6{font-size:.86rem;color:var(--sp-muted);font-weight:500;margin-bottom:.6rem}
+.stat-label{font-size:.82rem;color:var(--sp-muted)}
+.stat-value{font-size:1.75rem;font-weight:600;line-height:1.15;margin:.35rem 0 .2rem}
+.stat-value .money-syp{font-size:1.25rem}
+.stat-value .money-usd{font-size:.82rem;font-weight:400}
+.stat-sub{font-size:.76rem;color:var(--sp-muted)}
+.pill{display:inline-flex;align-items:center;gap:.2rem;border-radius:8px;padding:.12rem .5rem;font-size:.72rem;font-weight:600}
+.pill-success{background:var(--sp-success-soft);color:var(--sp-success-ink)}.pill-danger{background:var(--sp-danger-soft);color:var(--sp-danger-ink)}
+.pill-warning{background:var(--sp-warning-soft);color:var(--sp-warning-ink)}.pill-info{background:var(--sp-info-soft);color:var(--sp-info-ink)}
+.pill-secondary{background:var(--sp-neutral-soft);color:var(--sp-neutral-ink)}
+.money{display:inline-flex;flex-direction:column;line-height:1.3}
+.money-syp{font-weight:600}.money-usd{font-size:.78em}
+.gauge-wrap{position:relative;max-width:300px;margin:1rem auto 0}.gauge-center{position:absolute;inset:auto 0 4px;text-align:center}
+.gauge-center .big{font-size:1.9rem;font-weight:600;line-height:1}
+.segbar{display:flex;height:6px;border-radius:6px;overflow:hidden;gap:3px;margin:.7rem 0}.segbar span{display:block;height:100%}
+.legend-row{display:flex;justify-content:space-between;font-size:.84rem;padding:.28rem 0}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:.45rem}
+.table{--bs-table-bg:transparent;margin:0}
+.table thead th{font-size:.76rem;color:var(--sp-muted);font-weight:500;background:transparent;border-bottom:1px solid var(--sp-line);white-space:nowrap;padding:.85rem .9rem}
+.table td{padding:.8rem .9rem;border-color:var(--sp-line);vertical-align:middle}
+.table-hover>tbody>tr:hover>*{--bs-table-hover-bg:#fafafb}
+.btn{border-radius:12px;font-weight:500}.btn-sm{border-radius:10px}
+.btn-primary{--bs-btn-bg:var(--sp-primary-btn);--bs-btn-border-color:var(--sp-primary-btn);--bs-btn-hover-bg:var(--sp-primary-btn-hover);--bs-btn-hover-border-color:var(--sp-primary-btn-hover);--bs-btn-active-bg:var(--sp-primary-btn-hover)}
+.btn-success{--bs-btn-bg:#3aa655;--bs-btn-border-color:#3aa655;--bs-btn-hover-bg:var(--sp-accent-hover);--bs-btn-hover-border-color:var(--sp-accent-hover)}
+.btn-outline-primary{--bs-btn-color:var(--sp-ink);--bs-btn-border-color:var(--sp-border-strong);--bs-btn-hover-bg:var(--sp-primary-btn);--bs-btn-hover-border-color:var(--sp-primary-btn)}
+.btn-outline-secondary{--bs-btn-color:#4a4e55;--bs-btn-border-color:var(--sp-border-strong);--bs-btn-hover-bg:var(--sp-active-bg);--bs-btn-hover-color:var(--sp-ink);--bs-btn-hover-border-color:var(--sp-border-strong)}
+.form-control,.form-select{border-radius:12px;border-color:var(--sp-border-subtle);background-color:var(--sp-surface);padding:.55rem .8rem}
+.form-control:focus,.form-select:focus{border-color:var(--sp-accent);box-shadow:var(--sp-focus-shadow)}
+.form-label{font-weight:500;font-size:.84rem;color:#4a4e55}
+.alert{border:0;border-radius:14px}.alert-success{background:var(--sp-success-soft);color:#1f6c38}.alert-danger{background:var(--sp-danger-soft);color:#a12d2d}
+.alert-info{background:var(--sp-info-soft);color:#254f86}.alert-warning{background:var(--sp-warning-soft);color:#7d5608}
+.page-link{border-radius:10px!important;margin:0 2px;color:var(--sp-ink)}.page-item.active .page-link{background:var(--sp-text);border-color:var(--sp-text)}
+.dropdown-menu{border-radius:14px;border-color:var(--sp-line);box-shadow:var(--sp-shadow-pop)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.login-wrap{min-height:calc(100vh - 28px);display:grid;place-items:center}
+@media (max-width:991.98px){body{padding:0}.sp-shell{border-radius:0;padding:8px}.sp-sidebar{display:none}.sp-main{padding:6px}}
+.offcanvas .sp-sidebar{display:flex;position:static;width:auto;max-height:none}
+@media print{body{background:#fff;padding:0}.sp-sidebar,.sp-top,.no-print,.alert{display:none!important}.sp-shell{background:#fff;box-shadow:none;padding:0}.card{box-shadow:none}}
+/* Phase 6 additions */
+.stat-icon{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:.95rem;flex:0 0 auto}
+.tone-success{background:var(--sp-success-soft);color:var(--sp-success-ink)}.tone-danger{background:var(--sp-danger-soft);color:var(--sp-danger-ink)}
+.tone-warning{background:var(--sp-warning-soft);color:var(--sp-warning-ink)}.tone-info{background:var(--sp-info-soft);color:var(--sp-info-ink)}.tone-secondary{background:var(--sp-neutral-soft);color:var(--sp-neutral-ink)}
+.chart-box{position:relative;height:250px}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:2.2rem 1rem;color:var(--sp-muted);text-align:center;font-size:.88rem}
+.empty-state i{font-size:1.8rem;opacity:.6}
+.activity-row{display:flex;gap:.75rem;align-items:flex-start;padding:.65rem 0;border-bottom:1px solid var(--sp-line);font-size:.86rem}.activity-row:last-child{border-bottom:0}
+.min-w-0{min-width:0}
+.surface-soft{background:var(--sp-surface-soft)}
+/* parking map */
+.st-available{--st:#2f9e57;--st-bg:#e6f6ec}.st-occupied{--st:#d9473a;--st-bg:#fde9e6}.st-reserved{--st:#e08a1e;--st-bg:#fff0d9}.st-maintenance{--st:#8a9099;--st-bg:#eceef0}
+.dot.st-available,.dot.st-occupied,.dot.st-reserved,.dot.st-maintenance{background:var(--st)}
+.legend-chip{border:1px solid var(--sp-line);background:var(--sp-surface-raised);border-radius:12px;padding:.35rem .8rem;font-size:.84rem;display:inline-flex;align-items:center}
+.legend-chip.active{background:var(--sp-text);color:var(--sp-on-accent);border-color:var(--sp-text)}.legend-chip b{margin-inline-start:.4rem}
+.level-block{margin-top:1.1rem}.level-title{font-weight:600;color:var(--sp-ink-soft);margin-bottom:.6rem}
+.zone-box{border:1px solid var(--sp-line);border-radius:16px;padding:.9rem;background:var(--sp-surface-sunken);height:100%}.zone-title{font-size:.85rem;font-weight:600;margin-bottom:.6rem}
+.space-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.space-tile{border:1.5px solid var(--st);background:var(--st-bg);color:var(--st);border-radius:12px;min-height:58px;padding:.35rem .2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:transform .12s,opacity .15s,box-shadow .12s;cursor:pointer}
+.space-tile:hover{transform:translateY(-2px);box-shadow:var(--sp-shadow-tile)}.space-tile.selected{box-shadow:0 0 0 3px rgba(29,31,35,.25)}
+.space-tile .n{font-weight:700;font-size:.95rem;line-height:1.1}.space-tile .p{font-size:.62rem;color:#4a4e55;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
+.space-tile.dim{opacity:.22}.space-tile.inactive{border-style:dashed;opacity:.6}
+.space-badge{display:inline-block;padding:.2rem .7rem;border-radius:10px;font-weight:600;font-size:.8rem;background:var(--st-bg);color:var(--st)}
+.fee-breakdown{border:1px solid var(--sp-line);border-radius:14px;padding:.4rem .9rem;background:var(--sp-surface-sunken);font-size:.88rem}
+.fb-row{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed var(--sp-line)}.fb-row:last-child{border-bottom:0}
+.fb-total{font-size:1rem;border-top:1px solid var(--sp-line);margin-top:.2rem}.fb-note{font-size:.78rem;color:var(--sp-muted);padding:.2rem 0}
+.entry-step{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}.entry-step .num{width:26px;height:26px;border-radius:50%;background:var(--sp-text);color:var(--sp-on-accent);display:grid;place-items:center;font-size:.8rem;font-weight:600}
+.space-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.space-pick label{margin:0;cursor:pointer}.space-pick input{position:absolute;opacity:0;pointer-events:none}
+.space-pick .opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid var(--st);background:var(--st-bg);color:var(--st);border-radius:12px;min-height:56px;padding:.3rem;font-weight:700;transition:box-shadow .12s}
+.space-pick .opt small{font-weight:500;font-size:.64rem;color:var(--sp-gray-ink)}
+.space-pick input:checked+.opt{box-shadow:0 0 0 3px var(--sp-selected-ring);background:var(--sp-surface)}
+.space-pick input:disabled+.opt{opacity:.35;cursor:not-allowed}
+.customer-card{display:flex;gap:.9rem;align-items:center}.customer-card .avatar{width:44px;height:44px;border-radius:14px;background:var(--sp-neutral-soft);display:grid;place-items:center;font-size:1.3rem;color:var(--sp-neutral-ink)}
+.print-only{display:none}
+@media print{.print-only{display:block}.table{font-size:.8rem}.table th,.table td{padding:.35rem .5rem}tfoot td{border-top:2px solid #000}}
+
+/* UI 6 — fast customer portal visual refresh */
+.portal-body{--portal-ink:#172d43;--portal-muted:#748397;--portal-line:#e7edf3;--portal-bg:#f3f6fa;--portal-card:#fff;--portal-navy:#102b46;--portal-teal:#16b8a6;background:var(--portal-bg);color:var(--portal-ink);padding:0!important;font-family:'Cairo','Inter',sans-serif}
+.portal-page{min-height:100vh;background:radial-gradient(ellipse at 92% 0%,rgba(38,185,173,.08),transparent 30%),var(--portal-bg)}
+.portal-header{min-height:78px;background:var(--portal-card);border-bottom:1px solid var(--portal-line);display:flex;align-items:center;gap:26px;padding:12px max(24px,calc((100vw - 1240px)/2));position:sticky;top:0;z-index:100;box-shadow:0 5px 22px rgba(20,42,66,.035)}
+.portal-brand{display:flex;align-items:center;gap:10px;color:var(--portal-ink);text-decoration:none;flex:0 0 auto}.portal-brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#173e61,#0d8e91);color:#fff;font-size:23px;box-shadow:0 7px 15px rgba(17,92,115,.2)}.portal-brand strong{display:block;font-size:1.04rem;line-height:1.2;letter-spacing:.2px}.portal-brand small{display:block;color:var(--portal-muted);font-size:.68rem;margin-top:2px}
+.portal-nav{display:flex;align-items:center;justify-content:center;gap:4px;flex:1}.portal-nav a{display:flex;align-items:center;gap:7px;padding:10px 12px;border-radius:11px;text-decoration:none;color:var(--portal-muted);font-size:.82rem;font-weight:600;white-space:nowrap;transition:.18s}.portal-nav a i{font-size:1rem}.portal-nav a:hover,.portal-nav a.active{background:#eaf7f6;color:#087e7a}.portal-header-actions{display:flex;align-items:center;gap:9px}.portal-header-actions form{margin:0}.portal-icon-btn,.portal-logout{height:39px;border:1px solid var(--portal-line);border-radius:11px;background:var(--portal-card);color:var(--portal-ink);padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:7px}.portal-icon-btn{width:40px;font-size:1rem}.portal-logout{font-size:.78rem;color:#a44d4d}
+.portal-container{width:min(1200px,calc(100% - 44px));margin:0 auto;padding:32px 0 24px}.portal-inner{min-height:calc(100vh - 78px)}.portal-inner>.card{margin-bottom:20px}.portal-inner>.card,.portal-inner .card{border-radius:18px}.portal-inner>.card>.card-body{padding:26px!important}.portal-inner h1{font-size:1.65rem;font-weight:800;color:var(--portal-ink);margin-bottom:20px}.portal-inner .sp-brand{display:none}.portal-inner .card-header{padding:15px 20px}.portal-inner .table-responsive{border-radius:0 0 18px 18px}.portal-inner .table{min-width:650px}.portal-inner .table thead th{padding:14px 16px}.portal-inner .table td{padding:14px 16px}
+.portal-hero{position:relative;overflow:hidden;min-height:290px;border-radius:26px;padding:38px 44px 62px;background:linear-gradient(115deg,#102b46 0%,#174b66 57%,#087e83 100%);color:#fff;box-shadow:0 18px 40px rgba(16,54,78,.17)}.portal-hero:after{content:'';position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.09);inset:-240px auto auto:-100px;box-shadow:0 0 0 34px rgba(255,255,255,.025),0 0 0 72px rgba(255,255,255,.02)}.portal-hero-copy{position:relative;z-index:2;max-width:620px}.portal-eyebrow,.portal-section-kicker{display:inline-flex;align-items:center;gap:7px;font-size:.67rem;font-weight:800;letter-spacing:1.3px;color:#75ddd1}.portal-hero h1{font-size:clamp(2rem,4vw,3.05rem);font-weight:800;line-height:1.35;color:#fff;margin:12px 0 8px}.portal-hero h1 span{color:#7be0d4}.portal-hero p{color:rgba(255,255,255,.75);font-size:.96rem;margin:0 0 22px}.portal-hero-actions{display:flex;gap:10px;flex-wrap:wrap}.portal-btn-light{background:#fff;color:#123b55;border:1px solid #fff;font-weight:700;padding:10px 18px}.portal-btn-light:hover{background:#e9fbf8;color:#123b55}.portal-btn-glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff;padding:10px 18px}.portal-btn-glass:hover{background:rgba(255,255,255,.2);color:#fff}.portal-hero-art{position:absolute;inset:0 5% 0 auto;width:38%;display:grid;place-items:center;pointer-events:none}.hero-orbit{position:absolute;border:1px solid rgba(255,255,255,.15);border-radius:50%;width:250px;height:250px}.orbit-two{width:190px;height:190px;border-style:dashed}.hero-car{width:130px;height:130px;border-radius:38px;background:linear-gradient(145deg,rgba(255,255,255,.23),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:78px;color:#b9f4e9;transform:rotate(-9deg);box-shadow:0 20px 50px rgba(0,0,0,.12)}.hero-pin{position:absolute;top:25%;right:15%;font-size:30px;color:#8ce4d9}.hero-spark{position:absolute;color:#a2e8de;font-size:30px}.spark-one{bottom:23%;left:20%}.spark-two{top:18%;left:35%;font-size:22px}.portal-hero-foot{position:absolute;bottom:0;inset-inline:44px;min-height:43px;border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:25px;color:rgba(255,255,255,.7);font-size:.72rem}.portal-hero-foot i{color:#8ce4d9;margin-inline-end:5px}
+.portal-section-head{display:flex;justify-content:space-between;align-items:end;margin:32px 0 15px}.portal-section-head h2,.portal-panel h2{font-size:1.25rem;font-weight:800;margin:3px 0;color:var(--portal-ink)}.portal-section-head p{font-size:.82rem;color:var(--portal-muted);margin:0}.portal-section-kicker{color:#0b9a91;font-size:.62rem}.portal-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.portal-quick-card{position:relative;min-height:155px;padding:20px;border-radius:19px;border:1px solid var(--portal-line);background:var(--portal-card);text-decoration:none;color:var(--portal-ink);display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 7px 22px rgba(25,49,72,.035);transition:transform .18s,box-shadow .18s}.portal-quick-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(25,49,72,.1);color:var(--portal-ink)}.quick-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;margin-bottom:12px}.quick-title{font-size:.93rem;font-weight:800}.quick-desc{font-size:.72rem;color:var(--portal-muted);margin-top:3px}.quick-arrow{position:absolute;top:22px;inset-inline-end:20px;color:#9aa8b7}.quick-blue .quick-icon{background:#eaf2ff;color:#3974c9}.quick-teal .quick-icon{background:#e5f8f4;color:#139c8e}.quick-violet .quick-icon{background:#f1edff;color:#8061c7}.quick-amber .quick-icon{background:#fff4df;color:#c58a27}
+.portal-content-grid{display:grid;grid-template-columns:1.55fr .8fr;gap:16px;margin-top:17px}.portal-panel,.portal-tip-card{background:var(--portal-card);border:1px solid var(--portal-line);border-radius:20px;padding:22px;box-shadow:0 7px 22px rgba(25,49,72,.035)}.portal-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.portal-text-link{font-size:.75rem;color:#078c86;text-decoration:none;font-weight:700}.portal-vehicle-row{display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid var(--portal-line)}.vehicle-icon{width:43px;height:43px;border-radius:13px;background:#edf5fa;color:#28728f;display:grid;place-items:center;font-size:1.3rem}.vehicle-info{display:flex;flex-direction:column;flex:1}.vehicle-info strong{font-size:.85rem}.vehicle-info small{font-size:.69rem;color:var(--portal-muted)}.vehicle-plate{border:1px solid #dce5ed;border-radius:8px;padding:5px 11px;font-size:.8rem;font-weight:800;direction:ltr}.portal-empty-inline{display:flex;align-items:center;gap:10px;padding:17px 0;color:var(--portal-muted);font-size:.8rem}.portal-empty-inline>i{font-size:1.4rem}.portal-empty-inline a{margin-inline-start:auto;color:#078c86;text-decoration:none;font-weight:700}.portal-tip-card{background:linear-gradient(145deg,#e8f8f5,#f4fbfa);border-color:#d7f0eb}.tip-icon{width:43px;height:43px;border-radius:14px;background:#fff;color:#159c8e;display:grid;place-items:center;font-size:1.3rem;margin-bottom:13px}.portal-tip-card h3{font-size:1.15rem;font-weight:800;color:#164b55;margin:5px 0}.portal-tip-card p{font-size:.79rem;line-height:1.8;color:#55777a}.portal-tip-card>a{color:#087e79;text-decoration:none;font-size:.78rem;font-weight:800}.portal-footer{display:flex;justify-content:space-between;color:#91a0af;font-size:.68rem;padding:25px 3px 0}
+.portal-alert{margin-bottom:14px}.portal-inner .btn{font-weight:700}.portal-inner .badge{padding:.5em .75em;border-radius:8px}.portal-inner .empty-state{min-height:160px}.portal-form-page>.card{max-width:850px;margin-inline:auto}.portal-form-page form .form-control,.portal-form-page form .form-select{min-height:45px}.portal-inner .fee-breakdown{border-radius:14px}.portal-body .login-wrap{min-height:100vh;padding:25px;background:radial-gradient(circle at 15% 15%,rgba(22,184,166,.12),transparent 28%),var(--portal-bg)}.portal-body .login-wrap>div{max-width:500px!important}.portal-body .login-wrap .card{border:1px solid var(--portal-line);box-shadow:0 18px 48px rgba(19,46,70,.09);border-radius:22px}.portal-body .login-wrap .sp-brand{display:flex;align-items:center;gap:10px;margin-bottom:22px!important;color:var(--portal-ink)}.portal-body .login-wrap .sp-logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#173e61,#0d8e91);display:grid;place-items:center;color:#fff;font-weight:800}.portal-body .login-wrap h1{font-weight:800;color:var(--portal-ink)}
+[data-bs-theme="dark"] .portal-body{--portal-ink:#e7eef6;--portal-muted:#a4b3c2;--portal-line:#2a3c4e;--portal-bg:#101d2a;--portal-card:#172838;color:var(--portal-ink)}[data-bs-theme="dark"] .portal-page{background:radial-gradient(ellipse at 92% 0%,rgba(38,185,173,.08),transparent 30%),var(--portal-bg)}[data-bs-theme="dark"] .portal-nav a:hover,[data-bs-theme="dark"] .portal-nav a.active{background:#203f4b;color:#78ddd2}[data-bs-theme="dark"] .portal-quick-card,[data-bs-theme="dark"] .portal-panel,[data-bs-theme="dark"] .portal-header,[data-bs-theme="dark"] .portal-inner .card{background:var(--portal-card);color:var(--portal-ink);border-color:var(--portal-line)}[data-bs-theme="dark"] .portal-inner h1,[data-bs-theme="dark"] .portal-section-head h2,[data-bs-theme="dark"] .portal-panel h2{color:var(--portal-ink)}[data-bs-theme="dark"] .portal-tip-card{background:linear-gradient(145deg,#183b40,#1b303a);border-color:#2b5658}[data-bs-theme="dark"] .portal-tip-card h3{color:#d9f6f0}[data-bs-theme="dark"] .portal-tip-card p{color:#a7c7c7}[data-bs-theme="dark"] .vehicle-plate{border-color:var(--portal-line)}[data-bs-theme="dark"] .vehicle-icon{background:#203b4d;color:#8cc9df}[data-bs-theme="dark"] .portal-icon-btn,[data-bs-theme="dark"] .portal-logout{background:var(--portal-card);color:var(--portal-ink);border-color:var(--portal-line)}[data-bs-theme="dark"] .portal-body .login-wrap .card{background:var(--portal-card);border-color:var(--portal-line)}[data-bs-theme="dark"] .portal-body .login-wrap h1{color:var(--portal-ink)}
+@media(max-width:1050px){.portal-header{gap:12px;padding-inline:20px}.portal-nav{gap:0}.portal-nav a{padding:9px 8px}.portal-nav a span{font-size:.75rem}.portal-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.portal-header{position:static;flex-wrap:wrap;padding:12px 16px;gap:10px}.portal-brand{margin-inline-end:auto}.portal-nav{order:3;flex:0 0 100%;justify-content:flex-start;overflow-x:auto;padding:3px 0 5px}.portal-nav a{flex-direction:column;gap:3px;min-width:68px;padding:7px 8px;font-size:.68rem}.portal-nav a span{font-size:.65rem}.portal-header-actions{margin-inline-start:auto}.portal-logout span{display:none}.portal-container{width:calc(100% - 28px);padding:19px 0}.portal-hero{padding:27px 23px 65px;min-height:300px}.portal-hero-art{opacity:.23;width:65%;inset-inline-end:-12%}.portal-hero-copy{max-width:100%}.portal-hero h1{font-size:2rem}.portal-hero p{max-width:290px;font-size:.85rem}.portal-hero-foot{inset-inline:22px;gap:14px;font-size:.62rem}.portal-section-head{margin-top:25px}.portal-quick-grid{gap:10px}.portal-quick-card{min-height:145px;padding:15px}.portal-content-grid{grid-template-columns:1fr}.portal-inner>.card>.card-body{padding:18px!important}.portal-inner h1{font-size:1.35rem}.portal-footer{gap:12px;flex-wrap:wrap}}
+@media(max-width:420px){.portal-quick-grid{grid-template-columns:1fr 1fr}.quick-desc{font-size:.66rem}.portal-hero-actions .btn{font-size:.76rem;padding:9px 12px}.portal-hero-foot span:last-child{display:none}}
+.portal-page-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:5px 0 24px}.portal-page-heading h1{margin:4px 0!important}.portal-page-heading p{margin:0;color:var(--portal-muted);font-size:.84rem}.portal-facility-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.portal-facility-card{background:var(--portal-card);border:1px solid var(--portal-line);border-radius:20px;padding:22px;box-shadow:0 7px 22px rgba(25,49,72,.035);transition:transform .18s,box-shadow .18s}.portal-facility-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(25,49,72,.09)}.facility-card-top{display:flex;align-items:center;justify-content:space-between}.facility-building-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#e6f5f4;color:#108f88;font-size:1.45rem}.facility-open-label{font-size:.68rem;color:#19865c;background:#e9f7ef;border-radius:20px;padding:6px 10px}.portal-facility-card h2{font-size:1.1rem;font-weight:800;margin:15px 0 5px;color:var(--portal-ink)}.facility-address{font-size:.76rem;color:var(--portal-muted);min-height:22px}.facility-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:17px 0}.facility-counts>div{background:var(--portal-bg);border-radius:12px;padding:10px 5px;text-align:center}.facility-counts strong{display:block;font-size:1.15rem;color:var(--portal-ink)}.facility-counts small{font-size:.67rem;color:var(--portal-muted)}.portal-empty-facilities{grid-column:1/-1;text-align:center;padding:45px 20px}.portal-empty-facilities>i{font-size:2.5rem;color:#86a5b6}.portal-empty-facilities h2{font-size:1.1rem}.portal-empty-facilities p{color:var(--portal-muted);font-size:.82rem}[data-bs-theme="dark"] .portal-facility-card{background:var(--portal-card);border-color:var(--portal-line)}[data-bs-theme="dark"] .facility-counts>div{background:#203344}[data-bs-theme="dark"] .facility-counts strong{color:var(--portal-ink)}
+@media(max-width:760px){.portal-facility-grid{grid-template-columns:1fr}.portal-page-heading{align-items:flex-start;flex-direction:column}.portal-page-heading .btn{width:100%}}
+
+/* Customer portal language switch */
+.portal-language-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--sp-border,rgba(120,140,160,.25));border-radius:999px;background:var(--bs-tertiary-bg,rgba(120,140,160,.08))}
+.portal-language-switch button{min-width:30px;height:28px;padding:0 7px;border:0;border-radius:999px;background:transparent;color:var(--bs-body-color);font-size:.75rem;font-weight:700}
+.portal-language-switch button.active{background:var(--bs-primary);color:#fff}
+
+
+/* ==========================================================================
+   SmartPark unified photographic background — approved visual treatment
+   Applies to customer portal, admin/staff workspace, and sign-in screens.
+   The image is locally hosted, optimized WebP; no external network dependency.
+   ========================================================================== */
+html { min-height: 100%; }
+body {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(118deg, rgba(7, 23, 40, .78), rgba(8, 31, 49, .60) 48%, rgba(7, 22, 38, .78)),
+    url("../img/smartpark-parking-bg.webp") center center / cover no-repeat;
+  transform: translateZ(0);
+}
+@supports (backdrop-filter: blur(8px)) {
+  .sp-shell,
+  .portal-header,
+  .portal-panel,
+  .portal-quick-card,
+  .portal-facility-card {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* Staff/admin application shell */
+.sp-shell {
+  background: rgba(235, 243, 249, .78);
+  border: 1px solid rgba(255,255,255,.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.sp-sidebar {
+  background: rgba(250, 252, 254, .91);
+  border: 1px solid rgba(255,255,255,.56);
+}
+.sp-main {
+  background: rgba(246, 249, 252, .38);
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 22px;
+}
+.sp-main .card,
+.sp-main .table-responsive,
+.sp-main .modal-content {
+  background-color: rgba(255,255,255,.92);
+}
+.sp-top .chip {
+  background: rgba(255,255,255,.91);
+  border-color: rgba(255,255,255,.62);
+}
+.login-wrap .card {
+  background: rgba(255,255,255,.94);
+  border: 1px solid rgba(255,255,255,.62);
+  box-shadow: 0 24px 70px rgba(4, 19, 34, .24);
+}
+
+/* Customer portal: photographic page backdrop with readable glass surfaces */
+.portal-body {
+  background: transparent !important;
+}
+.portal-page {
+  background: linear-gradient(180deg, rgba(8,25,43,.16), rgba(8,25,43,.28));
+}
+.portal-header {
+  background: rgba(9, 29, 48, .88);
+  border-bottom: 1px solid rgba(255,255,255,.16);
+  color: #f4f8fc;
+  box-shadow: 0 8px 30px rgba(2, 13, 25, .22);
+}
+.portal-brand,
+.portal-header .portal-nav a,
+.portal-header .portal-icon-btn {
+  color: #f4f8fc;
+}
+.portal-brand small { color: rgba(238,246,252,.72); }
+.portal-nav a:hover,
+.portal-nav a.active {
+  background: rgba(30, 190, 177, .20);
+  color: #7ce5d8;
+}
+.portal-icon-btn,
+.portal-logout {
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.20);
+  color: #f4f8fc;
+}
+.portal-logout { color: #ffd1d1; }
+.portal-container { position: relative; }
+.portal-hero {
+  box-shadow: 0 22px 55px rgba(3, 18, 33, .28);
+  border: 1px solid rgba(255,255,255,.24);
+}
+.portal-panel,
+.portal-quick-card,
+.portal-facility-card,
+.portal-inner .card,
+.portal-tip-card {
+  background: rgba(245, 249, 253, .91);
+  border-color: rgba(255,255,255,.58);
+  box-shadow: 0 14px 36px rgba(3, 18, 33, .17);
+}
+.portal-footer {
+  color: rgba(244,248,252,.88);
+  text-shadow: 0 1px 5px rgba(0,0,0,.4);
+}
+.portal-body .login-wrap .card {
+  background: rgba(247, 250, 253, .95);
+  border: 1px solid rgba(255,255,255,.64);
+  box-shadow: 0 24px 70px rgba(4, 19, 34, .30);
+}
+
+/* Dark mode keeps the photo visible while increasing surface contrast. */
+[data-bs-theme="dark"] body::before {
+  background:
+    linear-gradient(118deg, rgba(3, 10, 19, .84), rgba(5, 19, 31, .72) 48%, rgba(3, 10, 19, .86)),
+    url("../img/smartpark-parking-bg.webp") center center / cover no-repeat;
+}
+[data-bs-theme="dark"] .sp-shell {
+  background: rgba(18, 25, 34, .82);
+  border-color: rgba(255,255,255,.10);
+}
+[data-bs-theme="dark"] .sp-sidebar {
+  background: rgba(29, 34, 43, .94);
+  border-color: rgba(255,255,255,.09);
+}
+[data-bs-theme="dark"] .sp-main {
+  background: rgba(19, 25, 34, .44);
+  border-color: rgba(255,255,255,.08);
+}
+[data-bs-theme="dark"] .sp-main .card,
+[data-bs-theme="dark"] .sp-main .table-responsive,
+[data-bs-theme="dark"] .sp-main .modal-content {
+  background-color: rgba(31, 33, 38, .95);
+}
+[data-bs-theme="dark"] .sp-top .chip {
+  background: rgba(31, 36, 45, .94);
+  border-color: rgba(255,255,255,.12);
+}
+[data-bs-theme="dark"] .login-wrap .card {
+  background: rgba(25, 32, 42, .96);
+  border-color: rgba(255,255,255,.12);
+}
+[data-bs-theme="dark"] .portal-header {
+  background: rgba(5, 17, 29, .93);
+  border-color: rgba(255,255,255,.10);
+}
+[data-bs-theme="dark"] .portal-panel,
+[data-bs-theme="dark"] .portal-quick-card,
+[data-bs-theme="dark"] .portal-facility-card,
+[data-bs-theme="dark"] .portal-inner .card {
+  background: rgba(20, 32, 45, .94);
+  border-color: rgba(255,255,255,.11);
+}
+[data-bs-theme="dark"] .portal-body .login-wrap .card {
+  background: rgba(20, 32, 45, .97);
+  border-color: rgba(255,255,255,.12);
+}
+
+/* Keep printouts clean and conserve ink. */
+@media print {
+  body::before { display: none !important; }
+  .sp-shell, .sp-main, .portal-page { background: #fff !important; }
+}
+
+
+/* FINAL VISIBILITY FIX: allow the photographic background to show through
+   the actual application surfaces (not merely behind opaque wrappers). */
+html, body { background: transparent !important; }
+body::before {
+  z-index: -1;
+  background-image:
+    linear-gradient(120deg, rgba(5, 18, 32, .56), rgba(7, 27, 44, .42) 52%, rgba(5, 18, 32, .58)),
+    url("../img/smartpark-parking-bg.webp");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+body { background-color: transparent !important; }
+
+/* Admin and staff shell: transparent frame, translucent readable panels. */
+.sp-shell {
+  background: rgba(224, 235, 244, .16) !important;
+  border-color: rgba(255,255,255,.28) !important;
+  box-shadow: 0 18px 55px rgba(2, 13, 25, .20) !important;
+}
+.sp-sidebar {
+  background: rgba(246, 250, 253, .78) !important;
+  border-color: rgba(255,255,255,.52) !important;
+}
+.sp-main {
+  background: rgba(237, 245, 251, .18) !important;
+  border-color: rgba(255,255,255,.22) !important;
+}
+.sp-top {
+  background: rgba(247, 250, 253, .78) !important;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 17px;
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+}
+.sp-main .card,
+.sp-main .table-responsive,
+.sp-main .modal-content,
+.sp-main .dropdown-menu,
+.sp-main .list-group,
+.sp-main .alert {
+  background-color: rgba(250, 252, 254, .84) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.sp-main .card-header,
+.sp-main .card-footer {
+  background: rgba(240, 246, 251, .62) !important;
+}
+
+/* Customer pages: remove opaque page canvas and use glass-like content cards. */
+.portal-body,
+.portal-page,
+.portal-body .login-wrap {
+  background: transparent !important;
+}
+.portal-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, rgba(5,18,32,.10), rgba(5,18,32,.22)) !important;
+}
+.portal-header {
+  background: rgba(7, 25, 42, .84) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.portal-panel,
+.portal-quick-card,
+.portal-facility-card,
+.portal-tip-card,
+.portal-inner .card,
+.portal-body .login-wrap .card {
+  background: rgba(247, 251, 254, .86) !important;
+  border-color: rgba(255,255,255,.58) !important;
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+}
+.portal-container { position: relative; }
+.portal-footer { color: #f7fbff !important; }
+
+/* Dark theme surfaces stay translucent, not opaque. */
+[data-bs-theme="dark"] .sp-shell {
+  background: rgba(7, 13, 22, .22) !important;
+}
+[data-bs-theme="dark"] .sp-sidebar {
+  background: rgba(17, 25, 36, .86) !important;
+}
+[data-bs-theme="dark"] .sp-main {
+  background: rgba(7, 13, 22, .20) !important;
+}
+[data-bs-theme="dark"] .sp-top {
+  background: rgba(18, 27, 39, .84) !important;
+  border-color: rgba(255,255,255,.12);
+}
+[data-bs-theme="dark"] .sp-main .card,
+[data-bs-theme="dark"] .sp-main .table-responsive,
+[data-bs-theme="dark"] .sp-main .modal-content,
+[data-bs-theme="dark"] .sp-main .dropdown-menu,
+[data-bs-theme="dark"] .sp-main .list-group,
+[data-bs-theme="dark"] .sp-main .alert {
+  background-color: rgba(20, 29, 42, .88) !important;
+}
+[data-bs-theme="dark"] .portal-page {
+  background: linear-gradient(180deg, rgba(2,9,17,.24), rgba(2,9,17,.42)) !important;
+}
+[data-bs-theme="dark"] .portal-panel,
+[data-bs-theme="dark"] .portal-quick-card,
+[data-bs-theme="dark"] .portal-facility-card,
+[data-bs-theme="dark"] .portal-tip-card,
+[data-bs-theme="dark"] .portal-inner .card,
+[data-bs-theme="dark"] .portal-body .login-wrap .card {
+  background: rgba(15, 27, 41, .88) !important;
+  border-color: rgba(255,255,255,.13) !important;
+}
+
+/* Preserve clean paper output. */
+@media print {
+  body::before { display: none !important; }
+  .sp-shell, .sp-main, .portal-page { background: #fff !important; }
+}
+
+
+/* ADMIN / STAFF BACKGROUND — enforce image on the actual body canvas.
+   The customer portal already displays the image; this direct body
+   background avoids negative-z pseudo-element stacking behind the root canvas. */
+html {
+  background: transparent !important;
+  min-height: 100%;
+}
+body:not(.portal-body) {
+  background-color: #102b46 !important;
+  background-image:
+    linear-gradient(120deg, rgba(5, 18, 32, .48), rgba(7, 27, 44, .34) 52%, rgba(5, 18, 32, .50)),
+    url("../img/smartpark-parking-bg.webp") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  min-height: 100vh;
+}
+
+/* Let the admin/staff workspace reveal the image around readable surfaces. */
+body:not(.portal-body) .sp-shell {
+  background: rgba(224, 235, 244, .12) !important;
+  border: 1px solid rgba(255,255,255,.30) !important;
+}
+body:not(.portal-body) .sp-main {
+  background: rgba(237, 245, 251, .12) !important;
+}
+body:not(.portal-body) .sp-sidebar {
+  background: rgba(246, 250, 253, .82) !important;
+}
+body:not(.portal-body) .sp-top {
+  background: rgba(247, 250, 253, .82) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+body:not(.portal-body) .sp-main .card,
+body:not(.portal-body) .sp-main .table-responsive,
+body:not(.portal-body) .sp-main .modal-content,
+body:not(.portal-body) .sp-main .dropdown-menu,
+body:not(.portal-body) .sp-main .list-group {
+  background-color: rgba(250, 252, 254, .88) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Admin/staff dark theme. */
+[data-bs-theme="dark"] body:not(.portal-body) {
+  background-color: #071321 !important;
+  background-image:
+    linear-gradient(120deg, rgba(2, 9, 17, .66), rgba(4, 17, 29, .54) 52%, rgba(2, 9, 17, .68)),
+    url("../img/smartpark-parking-bg.webp") !important;
+}
+[data-bs-theme="dark"] body:not(.portal-body) .sp-shell {
+  background: rgba(7, 13, 22, .16) !important;
+}
+[data-bs-theme="dark"] body:not(.portal-body) .sp-main {
+  background: rgba(7, 13, 22, .14) !important;
+}
+[data-bs-theme="dark"] body:not(.portal-body) .sp-sidebar {
+  background: rgba(17, 25, 36, .90) !important;
+}
+[data-bs-theme="dark"] body:not(.portal-body) .sp-top {
+  background: rgba(18, 27, 39, .88) !important;
+}
+[data-bs-theme="dark"] body:not(.portal-body) .sp-main .card,
+[data-bs-theme="dark"] body:not(.portal-body) .sp-main .table-responsive,
+[data-bs-theme="dark"] body:not(.portal-body) .sp-main .modal-content,
+[data-bs-theme="dark"] body:not(.portal-body) .sp-main .dropdown-menu,
+[data-bs-theme="dark"] body:not(.portal-body) .sp-main .list-group {
+  background-color: rgba(20, 29, 42, .90) !important;
+}
+
+/* Standalone staff login: retain the photo behind the centered login card. */
+body:not(.portal-body) .login-wrap {
+  background: transparent !important;
+}
+
+
+/* Stable final background: paint the image directly on BODY, not a negative
+   z-index pseudo-element. This works for both template families. */
+html {
+  min-height: 100%;
+  background: #0b2438 !important;
+}
+body {
+  min-height: 100vh !important;
+  background-color: #0b2438 !important;
+  background-image:
+    linear-gradient(120deg, rgba(4, 17, 30, .48), rgba(7, 27, 44, .34) 52%, rgba(4, 17, 30, .50)),
+    url("../img/smartpark-parking-bg.webp") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+body::before { display: none !important; }
+body.portal-body,
+body:not(.portal-body) {
+  background-color: #0b2438 !important;
+  background-image:
+    linear-gradient(120deg, rgba(4, 17, 30, .48), rgba(7, 27, 44, .34) 52%, rgba(4, 17, 30, .50)),
+    url("../img/smartpark-parking-bg.webp") !important;
+}
+
+/* Keep only content surfaces translucent; preserve text and data contrast. */
+.portal-page { background: rgba(5, 18, 32, .12) !important; }
+.sp-shell { background: rgba(225, 237, 247, .13) !important; }
+.sp-main { background: rgba(225, 237, 247, .10) !important; }
+.sp-sidebar { background: rgba(247, 250, 253, .84) !important; }
+.sp-main .card,
+.sp-main .table-responsive,
+.sp-main .modal-content,
+.sp-main .dropdown-menu,
+.sp-main .list-group {
+  background-color: rgba(250, 252, 254, .88) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.portal-panel,
+.portal-quick-card,
+.portal-facility-card,
+.portal-tip-card,
+.portal-inner .card {
+  background: rgba(247, 251, 254, .87) !important;
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+}
+[data-bs-theme="dark"] body {
+  background-image:
+    linear-gradient(120deg, rgba(2, 9, 17, .68), rgba(4, 17, 29, .56) 52%, rgba(2, 9, 17, .70)),
+    url("../img/smartpark-parking-bg.webp") !important;
+}
+[data-bs-theme="dark"] .sp-shell,
+[data-bs-theme="dark"] .sp-main { background: rgba(7, 13, 22, .20) !important; }
+[data-bs-theme="dark"] .sp-sidebar { background: rgba(17, 25, 36, .91) !important; }
+[data-bs-theme="dark"] .sp-main .card,
+[data-bs-theme="dark"] .sp-main .table-responsive,
+[data-bs-theme="dark"] .sp-main .modal-content,
+[data-bs-theme="dark"] .sp-main .dropdown-menu,
+[data-bs-theme="dark"] .sp-main .list-group,
+[data-bs-theme="dark"] .portal-panel,
+[data-bs-theme="dark"] .portal-quick-card,
+[data-bs-theme="dark"] .portal-facility-card,
+[data-bs-theme="dark"] .portal-tip-card,
+[data-bs-theme="dark"] .portal-inner .card {
+  background-color: rgba(18, 29, 42, .90) !important;
+}
+@media print {
+  html, body { background: #fff !important; background-image: none !important; }
+}
+
+/* UI 2 — customer hero redesign (scoped to the customer home hero only). */
+.portal-hero-v2 {
+  isolation: isolate;
+  min-height: 410px;
+  padding: 48px 52px 78px;
+  display: flex;
+  align-items: center;
+  background: #0a263d;
+  border: 1px solid rgba(151, 207, 225, .28);
+  box-shadow: 0 22px 52px rgba(3, 17, 31, .28);
+}
+.portal-hero-v2::after { display: none; }
+.portal-hero-v2 .portal-hero-photo {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto 0 0;
+  width: 62%;
+  background-image: linear-gradient(90deg, rgba(5, 20, 34, .04), rgba(5, 20, 34, .10)), url("../img/smartpark-parking-bg.webp");
+  background-position: 68% center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.portal-hero-v2 .portal-hero-panel {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 auto;
+  width: 60%;
+  background: linear-gradient(112deg, rgba(7, 39, 58, .96), #08283e 34%, #071f34 100%);
+  border-left: 1px solid rgba(39, 220, 202, .62);
+  border-radius: 48% 0 0 48% / 100% 0 0 100%;
+  box-shadow: -24px 0 48px rgba(2, 19, 32, .18);
+}
+.portal-hero-v2 .portal-hero-copy {
+  z-index: 2;
+  width: 55%;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: 0;
+  text-align: start;
+}
+.portal-hero-brand {
+  display: inline-block;
+  color: rgba(236, 247, 252, .88);
+  font-family: 'Inter', 'Cairo', sans-serif;
+  font-size: .98rem;
+  font-weight: 700;
+  letter-spacing: .15px;
+  margin-bottom: 12px;
+}
+.portal-hero-v2 h1 {
+  font-size: clamp(2.15rem, 4vw, 3.35rem);
+  line-height: 1.3;
+  margin: 0;
+  text-wrap: balance;
+}
+.portal-hero-v2 h1 span { color: #35d6c2; }
+.portal-hero-underline {
+  display: block;
+  width: min(100%, 310px);
+  height: 3px;
+  margin: 13px 0 20px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #19d1bd 22%, #19d1bd 82%, transparent);
+  opacity: .9;
+}
+.portal-hero-v2 p {
+  max-width: 520px;
+  color: rgba(239, 247, 251, .84);
+  font-size: clamp(.9rem, 1.35vw, 1.08rem);
+  line-height: 1.9;
+  margin: 0 0 23px;
+}
+.portal-hero-v2 .portal-hero-actions { gap: 12px; }
+.portal-hero-v2 .portal-btn-light {
+  min-height: 51px;
+  padding: 11px 22px;
+  border: 1px solid #22d5c1;
+  border-radius: 15px;
+  background: #20d2bd;
+  color: #062b38;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(16, 202, 183, .2);
+}
+.portal-hero-v2 .portal-btn-light:hover {
+  background: #49e4d2;
+  border-color: #49e4d2;
+  color: #062b38;
+  transform: translateY(-2px);
+}
+.portal-hero-v2 .portal-btn-glass {
+  min-height: 51px;
+  padding: 11px 22px;
+  border: 1px solid rgba(222, 243, 249, .72);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .055);
+  color: #f5fbff;
+  font-weight: 700;
+}
+.portal-hero-v2 .portal-btn-glass:hover {
+  background: rgba(255, 255, 255, .14);
+  border-color: #fff;
+  color: #fff;
+}
+.portal-hero-v2 .portal-hero-foot {
+  z-index: 2;
+  right: 7%;
+  left: 7%;
+  min-height: 55px;
+  justify-content: flex-start;
+  gap: clamp(18px, 3vw, 42px);
+  color: rgba(239, 248, 251, .82);
+  font-size: .76rem;
+}
+.portal-hero-v2 .portal-hero-foot span { white-space: nowrap; }
+.portal-hero-v2 .portal-hero-foot i { color: #38d9c7; font-size: 1.1rem; }
+
+@media (max-width: 900px) {
+  .portal-hero-v2 { min-height: 390px; padding-inline: 34px; }
+  .portal-hero-v2 .portal-hero-panel { width: 69%; }
+  .portal-hero-v2 .portal-hero-copy { width: 64%; }
+  .portal-hero-v2 .portal-hero-foot { right: 5%; left: 5%; gap: 18px; }
+}
+@media (max-width: 760px) {
+  .portal-hero-v2 {
+    min-height: 590px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 230px 23px 22px;
+  }
+  .portal-hero-v2 .portal-hero-photo {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 57%;
+    background-position: center 58%;
+  }
+  .portal-hero-v2 .portal-hero-panel {
+    inset: 34% 0 0;
+    width: 100%;
+    border: 1px solid rgba(39, 220, 202, .36);
+    border-top: 1px solid rgba(39, 220, 202, .68);
+    border-radius: 32px 32px 0 0;
+    background: linear-gradient(155deg, rgba(7, 39, 58, .97), #071f34 72%);
+    box-shadow: 0 -18px 42px rgba(2, 19, 32, .24);
+  }
+  .portal-hero-v2 .portal-hero-copy {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .portal-hero-brand { font-size: .82rem; margin-bottom: 7px; }
+  .portal-hero-v2 h1 { font-size: clamp(1.85rem, 7vw, 2.35rem); }
+  .portal-hero-underline { margin: 9px 0 13px; }
+  .portal-hero-v2 p { font-size: .86rem; margin-bottom: 16px; }
+  .portal-hero-v2 .portal-hero-actions { gap: 9px; }
+  .portal-hero-v2 .portal-hero-actions .btn { flex: 1 1 auto; justify-content: center; padding: 10px 12px; font-size: .78rem; }
+  .portal-hero-v2 .portal-hero-foot {
+    position: relative;
+    inset: auto;
+    min-height: 0;
+    margin-top: 20px;
+    padding-top: 15px;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    font-size: .68rem;
+  }
+}
+@media (max-width: 420px) {
+  .portal-hero-v2 { min-height: 610px; padding-inline: 18px; }
+  .portal-hero-v2 .portal-hero-actions .btn { flex-basis: 100%; }
+  .portal-hero-v2 .portal-hero-foot { gap: 8px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-hero-v2 .btn { transition: none; }
+}
+
+
+/* UI 2.3 — direction-consistent bilingual customer hero.
+   The visual grid stays stable in Arabic and English; only text direction changes. */
+.portal-hero-v3 {
+  --hero-ink: #f4fbff;
+  --hero-muted: rgba(230, 242, 249, .78);
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  direction: ltr;
+  min-height: 430px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(127, 193, 213, .27);
+  border-radius: 28px;
+  color: var(--hero-ink);
+  background: linear-gradient(135deg, #09283f, #071d31);
+  box-shadow: 0 24px 58px rgba(2, 16, 30, .28);
+}
+.portal-hero-v3::after { display: none; }
+.portal-hero-v3-visual {
+  position: relative;
+  min-height: 430px;
+  overflow: hidden;
+  background-image: linear-gradient(180deg, rgba(4, 19, 32, .02) 35%, rgba(4, 19, 32, .58) 100%), url("../img/smartpark-hero-parking.webp");
+  background-size: cover;
+  background-position: 54% center;
+}
+.portal-hero-v3-visual::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 5px;
+  background: linear-gradient(180deg, transparent, #24d4c1 48%, transparent);
+  opacity: .9;
+}
+.portal-hero-v3-image-tag {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 24px;
+  inset-block-end: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid rgba(255,255,255,.27);
+  border-radius: 999px;
+  color: #f5fbff;
+  background: rgba(5, 25, 41, .56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font: 700 .72rem/1.2 'Inter', 'Cairo', sans-serif;
+  letter-spacing: .2px;
+}
+.portal-hero-v3-image-tag i { color: #43e0cf; }
+.portal-hero-v3-image-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5, 24, 39, .02), rgba(5, 24, 39, .12));
+  pointer-events: none;
+}
+.portal-hero-v3-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(34px, 4.2vw, 62px);
+  direction: inherit;
+  text-align: start;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(22, 143, 151, .16), transparent 48%),
+    linear-gradient(145deg, #0b3048 0%, #08243a 58%, #071e32 100%);
+}
+.portal-hero-v3-content::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  inset-inline-end: -145px;
+  inset-block-start: -145px;
+  border: 1px solid rgba(65, 213, 199, .17);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(65, 213, 199, .025), 0 0 0 58px rgba(65, 213, 199, .02);
+  pointer-events: none;
+}
+.portal-hero-v3 .portal-hero-brand {
+  position: relative;
+  margin: 0 0 16px;
+  color: rgba(231, 245, 251, .78);
+  font-size: .82rem;
+  letter-spacing: .35px;
+}
+.portal-hero-v3 h1 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 0;
+  color: #f7fbff;
+  font-size: clamp(2rem, 3.25vw, 3.15rem);
+  font-weight: 850;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+.portal-hero-v3-greeting { color: #f7fbff; }
+.portal-hero-v3-name {
+  display: block;
+  max-width: 100%;
+  color: #43ddcb;
+  font-size: .88em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.portal-hero-v3 p {
+  position: relative;
+  max-width: 39rem;
+  margin: 20px 0 25px;
+  color: var(--hero-muted);
+  font-size: clamp(.91rem, 1.12vw, 1.04rem);
+  line-height: 1.9;
+}
+.portal-hero-v3 .portal-hero-actions { position: relative; gap: 11px; }
+.portal-hero-v3 .portal-hero-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 49px;
+  padding: 11px 19px;
+  border-radius: 13px;
+  font-size: .88rem;
+  font-weight: 800;
+  white-space: normal;
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.portal-hero-v3 .portal-btn-light {
+  border: 1px solid #2bd9c6;
+  color: #062b38;
+  background: #2bd9c6;
+  box-shadow: 0 9px 24px rgba(18, 202, 183, .18);
+}
+.portal-hero-v3 .portal-btn-light:hover {
+  color: #062b38;
+  border-color: #65eadb;
+  background: #65eadb;
+  transform: translateY(-2px);
+}
+.portal-hero-v3 .portal-btn-glass {
+  border: 1px solid rgba(225, 243, 250, .58);
+  color: #f5fbff;
+  background: rgba(255, 255, 255, .055);
+}
+.portal-hero-v3 .portal-btn-glass:hover {
+  color: #fff;
+  border-color: rgba(255,255,255,.88);
+  background: rgba(255,255,255,.13);
+  transform: translateY(-2px);
+}
+.portal-hero-v3-benefits {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px 22px;
+  margin-top: 27px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(226, 244, 250, .13);
+  color: rgba(235, 247, 251, .78);
+  font-size: .75rem;
+  font-weight: 650;
+}
+.portal-hero-v3-benefits span { display: inline-flex; align-items: center; gap: 7px; }
+.portal-hero-v3-benefits i { color: #45dfce; font-size: 1rem; }
+html[dir="rtl"] .portal-hero-v3-content { direction: rtl; text-align: right; }
+html[dir="ltr"] .portal-hero-v3-content { direction: ltr; text-align: left; }
+
+@media (max-width: 900px) {
+  .portal-hero-v3 { min-height: 390px; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .portal-hero-v3-visual { min-height: 390px; }
+  .portal-hero-v3-content { padding: 32px; }
+  .portal-hero-v3 h1 { font-size: clamp(1.85rem, 4vw, 2.6rem); }
+}
+@media (max-width: 680px) {
+  .portal-hero-v3 {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    border-radius: 22px;
+  }
+  .portal-hero-v3-visual {
+    min-height: 235px;
+    background-position: center 56%;
+  }
+  .portal-hero-v3-visual::after {
+    inset-inline: 0;
+    inset-block: auto 0;
+    width: auto;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #24d4c1, transparent);
+  }
+  .portal-hero-v3-image-tag { inset-inline-start: 15px; inset-block-end: 14px; font-size: .67rem; }
+  .portal-hero-v3-content { padding: 27px 23px 23px; }
+  .portal-hero-v3 .portal-hero-brand { margin-bottom: 10px; font-size: .76rem; }
+  .portal-hero-v3 h1 { gap: 3px; font-size: clamp(1.8rem, 7vw, 2.35rem); }
+  .portal-hero-v3 p { margin: 14px 0 19px; font-size: .88rem; }
+  .portal-hero-v3 .portal-hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .portal-hero-v3 .portal-hero-actions .btn { min-width: 0; min-height: 47px; padding: 10px 9px; font-size: .77rem; }
+  .portal-hero-v3-benefits { gap: 10px 16px; margin-top: 20px; padding-top: 14px; font-size: .68rem; }
+}
+@media (max-width: 390px) {
+  .portal-hero-v3 .portal-hero-actions { grid-template-columns: 1fr; }
+  .portal-hero-v3 .portal-hero-actions .btn { width: 100%; }
+  .portal-hero-v3-benefits { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-hero-v3 .btn { transition: none; }
+}
+
+/* UI 2.2 — customer portal glass surfaces and visual hierarchy.
+   Scoped to the customer portal; no business logic or shared admin components changed. */
+.portal-section-head {
+  position: relative;
+  margin: 38px 0 17px;
+  padding-inline: 2px;
+}
+.portal-section-head h2 {
+  color: #f7fbff;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  letter-spacing: -.2px;
+  text-shadow: 0 2px 12px rgba(2, 12, 22, .38);
+}
+.portal-section-head p {
+  color: rgba(239, 247, 252, .82);
+  text-shadow: 0 1px 8px rgba(2, 12, 22, .32);
+}
+.portal-section-head .portal-section-kicker {
+  color: #55e0d0;
+  letter-spacing: 1.5px;
+}
+.portal-quick-card,
+.portal-panel,
+.portal-tip-card {
+  border: 1px solid rgba(255, 255, 255, .72) !important;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(3, 16, 29, .14), inset 0 1px 0 rgba(255,255,255,.58);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.portal-quick-card {
+  min-height: 166px;
+  padding: 21px 21px 19px;
+  background: rgba(249, 252, 255, .95) !important;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.portal-quick-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(44, 211, 195, .78) !important;
+  box-shadow: 0 18px 36px rgba(3, 16, 29, .22), 0 0 0 3px rgba(36, 205, 188, .10);
+}
+.quick-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  margin-bottom: 14px;
+  font-size: 1.3rem;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.68);
+}
+.quick-blue .quick-icon { background: #e7f0ff; color: #2869bd; }
+.quick-teal .quick-icon { background: #e1f8f4; color: #078f83; }
+.quick-violet .quick-icon { background: #eeebfb; color: #6954a7; }
+.quick-amber .quick-icon { background: #fff3df; color: #a97620; }
+.quick-title { color: #142e45; font-size: .96rem; line-height: 1.55; }
+.quick-desc { color: #627487; font-size: .76rem; line-height: 1.7; }
+.quick-arrow { color: #7890a4; font-size: .9rem; }
+.portal-panel {
+  background: rgba(249, 252, 255, .95) !important;
+  padding: 24px;
+}
+.portal-panel h2 { color: #142e45; }
+.portal-panel .portal-section-kicker { color: #078f83; }
+.portal-tip-card {
+  background: linear-gradient(145deg, rgba(232, 250, 247, .97), rgba(244, 250, 255, .96)) !important;
+  border-color: rgba(115, 218, 207, .55) !important;
+  padding: 24px;
+}
+.portal-tip-card h3 { color: #123c4b; }
+.portal-tip-card p { color: #526f7b; line-height: 1.9; }
+.portal-vehicle-row { border-color: rgba(27, 65, 91, .10); }
+.portal-empty-inline { color: #64788a; }
+.portal-footer {
+  color: rgba(244, 250, 255, .82) !important;
+  text-shadow: 0 1px 8px rgba(2, 12, 22, .35);
+}
+
+/* Dark theme: explicit background shorthand is intentional here because the
+   earlier glass rules use !important background declarations. */
+[data-bs-theme="dark"] .portal-quick-card,
+[data-bs-theme="dark"] .portal-panel,
+[data-bs-theme="dark"] .portal-tip-card,
+[data-bs-theme="dark"] .portal-inner .card {
+  background: rgba(10, 27, 43, .94) !important;
+  border-color: rgba(130, 183, 204, .24) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255,255,255,.055);
+  color: #eaf3fa;
+}
+[data-bs-theme="dark"] .portal-quick-card:hover {
+  border-color: rgba(54, 220, 202, .62) !important;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .30), 0 0 0 3px rgba(36, 205, 188, .09);
+}
+[data-bs-theme="dark"] .quick-title,
+[data-bs-theme="dark"] .portal-panel h2,
+[data-bs-theme="dark"] .portal-section-head h2 { color: #edf6fc; }
+[data-bs-theme="dark"] .quick-desc,
+[data-bs-theme="dark"] .portal-empty-inline,
+[data-bs-theme="dark"] .vehicle-info small { color: #a9bdcc; }
+[data-bs-theme="dark"] .quick-arrow { color: #86a5b8; }
+[data-bs-theme="dark"] .portal-tip-card {
+  background: linear-gradient(145deg, rgba(10, 48, 57, .96), rgba(11, 34, 51, .96)) !important;
+  border-color: rgba(48, 202, 187, .30) !important;
+}
+[data-bs-theme="dark"] .portal-tip-card h3 { color: #dffaf5; }
+[data-bs-theme="dark"] .portal-tip-card p { color: #b4d1d2; }
+[data-bs-theme="dark"] .portal-tip-card .tip-icon { background: rgba(38, 194, 177, .15); color: #65e2d2; }
+[data-bs-theme="dark"] .portal-vehicle-row { border-color: rgba(177, 207, 224, .13); }
+[data-bs-theme="dark"] .vehicle-icon { background: rgba(54, 131, 165, .18); color: #8ed8ef; }
+[data-bs-theme="dark"] .vehicle-plate { border-color: rgba(177, 207, 224, .24); color: #edf6fc; }
+
+@media (max-width: 760px) {
+  .portal-section-head { margin-top: 29px; }
+  .portal-quick-card { min-height: 150px; padding: 17px; }
+  .portal-panel, .portal-tip-card { padding: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-quick-card { transition: none; }
+  .portal-quick-card:hover { transform: none; }
+}
+
+
+/* Final UI fixes: report-card contrast and locale-aware plate search alignment. */
+.report-card-label { color: #17324a; }
+[data-bs-theme="dark"] .sp-main .report-card-label { color: #edf6fc !important; }
+[data-bs-theme="dark"] .sp-main .reports h1,
+[data-bs-theme="dark"] .sp-main .reports h2 { color: #edf6fc; }
+/* Keep plate characters LTR while aligning the field/placeholder with the UI language. */
+.plate-search-input { direction: ltr; text-align: left; }
+html[dir="rtl"] .plate-search-input { text-align: right; }
+html[dir="ltr"] .plate-search-input { text-align: left; }

@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}{% load core_tags %}{% block title %}{{ object.full_name }}{% endblock %}
+{% block content %}
+<div class="card mb-3"><div class="card-body"><div class="d-flex justify-content-between"><h1 class="h5">{{ object.full_name }}</h1>
+  {% if perms.core.manage_customers %}<a class="btn btn-outline-primary btn-sm" href="{% url 'customer_edit' object.pk %}">{% trans 'تعديل' %}</a>{% endif %}</div>
+  <div class="text-muted">{{ object.phone }} {% if object.email %}· {{ object.email }}{% endif %}</div>{% if object.notes %}<p class="mt-2 mb-0">{{ object.notes }}</p>{% endif %}</div></div>
+<div class="card"><div class="card-header">{% trans 'السيارات' %}</div><ul class="list-group list-group-flush">
+  {% for v in vehicles %}<li class="list-group-item d-flex justify-content-between"><span class="ltr">{{ v.plate_number }}</span><span class="text-muted">{{ v.get_vehicle_type_display }} {{ v.color }}</span></li>{% empty %}<li class="list-group-item text-muted">{% trans 'لا توجد سيارات.' %}</li>{% endfor %}</ul></div>
+{% if recent_sessions %}
+<div class="card mt-3"><div class="card-header">{% trans 'آخر جلسات الوقوف' %}</div><div class="table-responsive"><table class="table mb-0">
+  <thead><tr><th>#</th><th>{% trans 'اللوحة' %}</th><th>{% trans 'المكان' %}</th><th>{% trans 'الدخول' %}</th><th>{% trans 'الرسوم' %}</th><th>{% trans 'الحالة' %}</th></tr></thead>
+  <tbody>{% for s in recent_sessions %}<tr><td><a href="{% url 'session_detail' s.pk %}">#{{ s.pk }}</a></td><td><span class="ltr">{{ s.vehicle.plate_number }}</span></td><td>{{ s.parking_space }}</td><td><bdi>{{ s.entry_time|date:"Y-m-d H:i" }}</bdi></td><td>{{ s.calculated_fee|money }}</td><td>{{ s.get_status_display }}</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endif %}
+{% if recent_reservations %}
+<div class="card mt-3"><div class="card-header">{% trans 'آخر الحجوزات' %}</div><div class="table-responsive"><table class="table mb-0">
+  <thead><tr><th>#</th><th>{% trans 'السيارة' %}</th><th>{% trans 'المكان' %}</th><th>{% trans 'البداية' %}</th><th>{% trans 'النهاية' %}</th><th>{% trans 'الحالة' %}</th></tr></thead>
+  <tbody>{% for r in recent_reservations %}<tr><td>#{{ r.pk }}</td><td><span class="ltr">{{ r.vehicle.plate_number }}</span></td><td>{{ r.parking_space }}</td><td><bdi>{{ r.start_time|date:"Y-m-d H:i" }}</bdi></td><td><bdi>{{ r.end_time|date:"Y-m-d H:i" }}</bdi></td><td>{{ r.get_status_display }}</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endif %}
+{% if recent_invoices %}
+<div class="card mt-3"><div class="card-header">{% trans 'آخر الفواتير' %}</div><div class="table-responsive"><table class="table mb-0">
+  <thead><tr><th>{% trans 'رقم الفاتورة' %}</th><th>{% trans 'الإجمالي' %}</th><th>{% trans 'التاريخ' %}</th></tr></thead>
+  <tbody>{% for inv in recent_invoices %}<tr><td><a class="ltr" href="{% url 'invoice_detail' inv.pk %}">{{ inv.invoice_number }}</a></td><td>{{ inv.total_amount|money_usd:inv.total_usd }}</td><td><bdi>{{ inv.issue_date|date:"Y-m-d" }}</bdi></td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endif %}
+{% endblock %}

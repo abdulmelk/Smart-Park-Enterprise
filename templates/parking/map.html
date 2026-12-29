@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load i18n %}{% load static %}
+{% block title %}{% trans 'خريطة المواقف' %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><h1>{% trans 'خريطة المواقف' %}</h1>
+  <div class="d-flex gap-2"><a class="btn btn-outline-secondary" href="{% url 'space_list' %}"><i class="bi bi-list-ul"></i> {% trans 'عرض القائمة' %}</a>
+  <a class="btn btn-outline-secondary" href="{{ request.get_full_path }}" data-no-loading><i class="bi bi-arrow-clockwise"></i> {% trans 'تحديث' %}</a></div></div>
+<div class="card card-body mb-3"><div class="row g-2 align-items-center">
+  <div class="col-12 col-md-3"><form method="get"><select name="facility" class="form-select" onchange="this.form.submit()"><option value="">{% trans 'كل المواقف' %}</option>{% for f in facilities %}<option value="{{ f.pk }}" {% if selected == f.pk|stringformat:"s" %}selected{% endif %}>{{ f.name }}</option>{% endfor %}</select></form></div>
+  <div class="col-12 col-md-9 d-flex flex-wrap gap-2" id="mapLegend">
+    <button type="button" class="legend-chip active" data-filter="all">{% trans 'الكل' %} <b>{{ total }}</b></button>
+    <button type="button" class="legend-chip" data-filter="available"><i class="dot st-available"></i>{% trans 'متاح' %} <b>{{ totals.available }}</b></button>
+    <button type="button" class="legend-chip" data-filter="occupied"><i class="dot st-occupied"></i>{% trans 'مشغول' %} <b>{{ totals.occupied }}</b></button>
+    <button type="button" class="legend-chip" data-filter="reserved"><i class="dot st-reserved"></i>{% trans 'محجوز' %} <b>{{ totals.reserved }}</b></button>
+    <button type="button" class="legend-chip" data-filter="maintenance"><i class="dot st-maintenance"></i>{% trans 'صيانة' %} <b>{{ totals.maintenance }}</b></button>
+  </div></div></div>
+{% for fb in map_facilities %}
+<div class="card mb-3"><div class="card-body">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2"><h2 class="h5 mb-0" style="font-weight:600">{{ fb.facility.name }}</h2>
+    <span class="text-muted small">{{ fb.total }} {% trans 'مكان' %} · {% trans 'متاح' %} {{ fb.counts.available }} · {% trans 'مشغول' %} {{ fb.counts.occupied }}</span></div>
+  {% for lb in fb.levels %}<div class="level-block"><div class="level-title"><i class="bi bi-layers"></i> {{ lb.level.name }}</div>
+    <div class="row g-3">{% for zb in lb.zones %}<div class="col-12 col-xl-6"><div class="zone-box"><div class="zone-title">{{ zb.zone.name }} <span class="text-muted">({{ zb.zone.code }})</span></div>
+      <div class="space-grid">{% for t in zb.tiles %}<button type="button" class="space-tile st-{{ t.space.status }}{% if not t.space.is_active %} inactive{% endif %}" data-status="{{ t.space.status }}" data-url="{% url 'space_info' t.space.pk %}" title="{{ t.space.get_status_display }}">
+        <span class="n">{{ t.space.space_number }}</span>{% if t.session %}<span class="p">{{ t.session.vehicle.plate_number }}</span>{% endif %}</button>
+      {% empty %}<div class="text-muted small">{% trans 'لا توجد أماكن في هذه المنطقة.' %}</div>{% endfor %}</div></div></div>
+    {% empty %}<div class="text-muted small">{% trans 'لا توجد مناطق في هذا المستوى.' %}</div>{% endfor %}</div></div>
+  {% empty %}<div class="empty-state"><i class="bi bi-layers"></i>{% trans 'لا توجد مستويات لهذا الموقف.' %}</div>{% endfor %}
+</div></div>
+{% empty %}<div class="card"><div class="empty-state"><i class="bi bi-buildings"></i>{% trans 'لا توجد مواقف فعّالة.' %}</div></div>{% endfor %}
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="spacePanel" style="width:360px"><div class="offcanvas-header"><h5 class="offcanvas-title" id="spacePanelTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="close"></button></div>
+  <div class="offcanvas-body"><div id="spacePanelStatus" class="mb-3"></div><dl class="row small mb-3" id="spacePanelRows"></dl><div class="d-grid gap-2" id="spacePanelActions"></div>
+  <div class="text-danger small d-none" id="spacePanelError">{% trans 'تعذر تحميل بيانات المكان.' %}</div></div></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/parking_map.js' %}"></script>{% endblock %}

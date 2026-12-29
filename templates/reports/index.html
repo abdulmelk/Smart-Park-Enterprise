@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}{% block title %}{% trans 'التقارير' %}{% endblock %}
+{% block content %}<h1 class="mb-3">{% trans 'التقارير' %}</h1>
+{% for label, items in groups %}<h2 class="h6 text-muted mt-4 mb-2">{{ label }}</h2>
+<div class="row g-3">{% for slug, name in items %}<div class="col-12 col-md-6 col-lg-4"><a class="card text-decoration-none h-100" href="{% url 'report' slug %}"><div class="card-body d-flex align-items-center gap-3"><span class="stat-icon tone-info"><i class="bi bi-bar-chart-line"></i></span><span class="fw-semibold report-card-label">{{ name }}</span></div></a></div>{% endfor %}</div>{% endfor %}
+{% endblock %}

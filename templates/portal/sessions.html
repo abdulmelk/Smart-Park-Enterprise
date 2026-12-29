@@ -1,0 +1,35 @@
+{% extends "portal/base.html" %}{% load i18n %}{% load core_tags %}
+{% block title %}{% trans 'جلساتي' %}{% endblock %}
+{% block content %}
+<div class="portal-page">
+  {% include "portal/partials/nav.html" %}
+  <main class="portal-container portal-inner">
+  <div class="card"><div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="sp-brand p-0"><span class="sp-logo">P</span><span>SmartPark — {% trans 'بوابة العملاء' %}</span></div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'portal_home' %}"><i class="bi bi-house"></i> {% trans 'الرئيسية' %}</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'portal_invoices' %}"><i class="bi bi-receipt"></i> {% trans 'فواتيري ومدفوعاتي' %}</a>
+        <form method="post" action="{% url 'portal_logout' %}">{% csrf_token %}<button class="btn btn-outline-secondary btn-sm" type="submit">{% trans 'تسجيل الخروج' %}</button></form>
+      </div>
+    </div>
+    <h1 class="h5 mb-3">{% trans 'جلساتي' %}</h1>
+    <div class="table-responsive"><table class="table align-middle">
+      <thead><tr><th>{% trans 'الموقف' %}</th><th>{% trans 'اللوحة' %}</th><th>{% trans 'الدخول' %}</th><th>{% trans 'الخروج' %}</th><th>{% trans 'الرسوم' %}</th><th>{% trans 'الحالة' %}</th></tr></thead>
+      <tbody>{% for item in rows %}
+        <tr>
+          <td>{{ item.s.parking_space.parking_zone.parking_level.parking_facility.name }} — <span class="ltr">{{ item.s.parking_space }}</span></td>
+          <td><span class="ltr">{{ item.s.vehicle.plate_number }}</span></td>
+          <td class="ltr">{{ item.s.entry_time|date:"Y-m-d H:i" }}</td>
+          <td class="ltr">{{ item.s.exit_time|date:"Y-m-d H:i"|default:"—" }}</td>
+          <td>{% if item.s.calculated_fee is not None %}{{ item.s.calculated_fee|money }}{% else %}—{% endif %}</td>
+          <td><span class="badge text-bg-{{ item.color }}">{{ item.s.get_status_display }}</span></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-center text-muted py-4">{% trans 'لا توجد جلسات.' %}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </div></div>
+</main>
+</div>
+{% endblock %}

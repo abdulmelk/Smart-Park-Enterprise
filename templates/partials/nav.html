@@ -1,0 +1,29 @@
+{% load i18n %}{% url 'dashboard' as u_dash %}{% url 'currency' as u_cur %}
+<div class="sp-brand"><span class="sp-logo">P</span><span class="name">SmartPark</span>
+  {% if not mobile %}<button class="sp-collapse" id="spCollapse" type="button" aria-label="collapse"><i class="bi bi-chevron-bar-contract"></i></button>{% endif %}</div>
+<ul class="sp-nav">
+  <li><a class="nav-link {% if request.path == u_dash %}active{% endif %}" href="{{ u_dash }}"><i class="bi bi-house"></i><span class="label">{% trans 'لوحة التحكم' %}</span></a></li>
+  {% if perms.core.register_entry or perms.core.view_sessions %}<div class="nav-section">{% trans 'التشغيل' %}</div>{% endif %}
+  {% if perms.core.register_entry %}<li><a class="nav-link {% if 'sessions/entry' in request.path %}active{% endif %}" href="{% url 'session_entry' %}"><i class="bi bi-box-arrow-in-right"></i><span class="label">{% trans 'تسجيل دخول' %}</span></a></li>{% endif %}
+  {% if perms.core.view_sessions %}<li><a class="nav-link {% if request.path == '/sessions/' %}active{% endif %}" href="{% url 'sessions_active' %}"><i class="bi bi-car-front"></i><span class="label">{% trans 'الجلسات الحالية' %}</span></a></li>
+  <li><a class="nav-link {% if 'sessions/history' in request.path %}active{% endif %}" href="{% url 'sessions_history' %}"><i class="bi bi-clock-history"></i><span class="label">{% trans 'سجل الجلسات' %}</span></a></li>{% endif %}
+  {% if perms.core.view_spaces %}<li><a class="nav-link {% if 'parking/map' in request.path %}active{% endif %}" href="{% url 'parking_map' %}"><i class="bi bi-map"></i><span class="label">{% trans 'خريطة المواقف' %}</span></a></li>
+  <li><a class="nav-link {% if 'parking/spaces' in request.path %}active{% endif %}" href="{% url 'space_list' %}"><i class="bi bi-grid-3x3-gap"></i><span class="label">{% trans 'الأماكن' %}</span></a></li>{% endif %}
+  {% if perms.core.manage_reservations %}<li><a class="nav-link {% if '/reservations' in request.path %}active{% endif %}" href="{% url 'reservation_list' %}"><i class="bi bi-calendar-check"></i><span class="label">{% trans 'الحجوزات' %}</span></a></li>{% endif %}
+  <div class="nav-section">{% trans 'المالية' %}</div>
+  {% if perms.core.process_payment %}<li><a class="nav-link {% if request.path == '/payments/' %}active{% endif %}" href="{% url 'payment_list' %}"><i class="bi bi-cash-coin"></i><span class="label">{% trans 'المدفوعات' %}</span></a></li>{% endif %}
+  {% if perms.core.view_invoices %}<li><a class="nav-link {% if 'invoices' in request.path %}active{% endif %}" href="{% url 'invoice_list' %}"><i class="bi bi-receipt"></i><span class="label">{% trans 'الفواتير' %}</span></a></li>{% endif %}
+  <li><a class="nav-link {% if request.path == u_cur %}active{% endif %}" href="{{ u_cur }}"><i class="bi bi-currency-exchange"></i><span class="label">{% trans 'أسعار الصرف' %}</span></a></li>
+  {% if perms.core.view_customers or perms.core.manage_parking %}<div class="nav-section">{% trans 'البيانات' %}</div>{% endif %}
+  {% if perms.core.view_customers %}<li><a class="nav-link {% if request.path == '/customers/' %}active{% endif %}" href="{% url 'customer_list' %}"><i class="bi bi-people"></i><span class="label">{% trans 'العملاء' %}</span></a></li>
+  <li><a class="nav-link {% if 'customers/vehicles' in request.path %}active{% endif %}" href="{% url 'vehicle_list' %}"><i class="bi bi-truck-front"></i><span class="label">{% trans 'السيارات' %}</span></a></li>{% endif %}
+  {% if perms.core.manage_parking %}<li><a class="nav-link {% if 'facilities' in request.path %}active{% endif %}" href="{% url 'facility_list' %}"><i class="bi bi-buildings"></i><span class="label">{% trans 'المواقف' %}</span></a></li>
+  <li><a class="nav-link {% if 'levels' in request.path %}active{% endif %}" href="{% url 'level_list' %}"><i class="bi bi-layers"></i><span class="label">{% trans 'المستويات' %}</span></a></li>
+  <li><a class="nav-link {% if 'zones' in request.path %}active{% endif %}" href="{% url 'zone_list' %}"><i class="bi bi-diagram-3"></i><span class="label">{% trans 'المناطق' %}</span></a></li>{% endif %}
+  {% if perms.core.manage_pricing %}<li><a class="nav-link {% if '/pricing' in request.path %}active{% endif %}" href="{% url 'pricing_list' %}"><i class="bi bi-tag"></i><span class="label">{% trans 'التسعير' %}</span></a></li>{% endif %}
+  {% if perms.core.view_reports or perms.core.view_audit or perms.core.manage_users %}<div class="nav-section">{% trans 'الإدارة' %}</div>{% endif %}
+  {% if perms.core.view_reports %}<li><a class="nav-link {% if '/reports' in request.path %}active{% endif %}" href="{% url 'reports_index' %}"><i class="bi bi-bar-chart-line"></i><span class="label">{% trans 'التقارير' %}</span></a></li>{% endif %}
+  {% if perms.core.view_audit %}<li><a class="nav-link {% if '/audit' in request.path %}active{% endif %}" href="{% url 'audit_log' %}"><i class="bi bi-journal-text"></i><span class="label">{% trans 'سجل التدقيق' %}</span></a></li>{% endif %}
+  {% if perms.core.manage_users %}<li><a class="nav-link {% if '/users' in request.path %}active{% endif %}" href="{% url 'user_list' %}"><i class="bi bi-person-gear"></i><span class="label">{% trans 'المستخدمون' %}</span></a></li>{% endif %}
+</ul>
+<div class="sp-side-bottom"><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-link w-100 border-0 bg-transparent" type="submit" data-no-loading><i class="bi bi-box-arrow-right"></i><span class="label">{% trans 'تسجيل الخروج' %}</span></button></form></div>

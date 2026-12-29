@@ -1,0 +1,1568 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartPark 1.0\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "الدور"
+msgstr "Role"
+
+msgid "كلمة المرور"
+msgstr "Password"
+
+msgid "كلمة المرور الجديدة"
+msgstr "New password"
+
+msgid "المستخدمون"
+msgstr "Users"
+
+msgid "مستخدم جديد"
+msgstr "New user"
+
+msgid "تعديل مستخدم"
+msgstr "Edit user"
+
+msgid "تعيين كلمة مرور"
+msgstr "Set password"
+
+msgid "المستخدم"
+msgstr "User"
+
+msgid "الاسم"
+msgstr "Name"
+
+msgid "فعّال"
+msgstr "Active"
+
+msgid "تعديل"
+msgstr "Edit"
+
+#, python-format
+msgid "إنشاء مستخدم %(user)s بدور %(role)s"
+msgstr "Created user %(user)s with role %(role)s"
+
+msgid "لا يمكنك تعطيل حسابك الحالي."
+msgstr "You cannot deactivate your own account."
+
+msgid "لا يمكنك إزالة دور المدير عن حسابك الحالي."
+msgstr "You cannot remove the admin role from your own account."
+
+#, python-format
+msgid "تعديل مستخدم %(user)s: دور=%(role)s فعّال=%(active)s"
+msgstr "Edited user %(user)s: role=%(role)s active=%(active)s"
+
+#, python-format
+msgid "إعادة تعيين كلمة مرور %(user)s"
+msgstr "Reset password for %(user)s"
+
+msgid "النواة"
+msgstr "Core"
+
+msgid "إيراد اليوم"
+msgstr "Today's revenue"
+
+msgid "مقارنة بالأمس"
+msgstr "Compared with yesterday"
+
+msgid "سيارات داخل المواقف"
+msgstr "Cars in the parking"
+
+msgid "جلسات اليوم"
+msgstr "Today's sessions"
+
+msgid "الأماكن المتاحة"
+msgstr "Available spaces"
+
+msgid "من إجمالي الأماكن"
+msgstr "Of total spaces"
+
+msgid "الأماكن المشغولة"
+msgstr "Occupied spaces"
+
+msgid "نسبة الإشغال"
+msgstr "Occupancy rate"
+
+msgid "بانتظار الدفع"
+msgstr "Awaiting payment"
+
+msgid "جلسات تحتاج دفعًا"
+msgstr "Sessions that need payment"
+
+msgid "متاح"
+msgstr "Available"
+
+msgid "مشغول"
+msgstr "Occupied"
+
+msgid "محجوز"
+msgstr "Reserved"
+
+msgid "صيانة"
+msgstr "Maintenance"
+
+msgid "دخول سيارة"
+msgstr "Vehicle entry"
+
+msgid "خروج سيارة"
+msgstr "Vehicle exit"
+
+msgid "دفعة"
+msgstr "Payment"
+
+msgid "تعديل أسعار"
+msgstr "Pricing change"
+
+msgid "إنشاء حجز"
+msgstr "Reservation created"
+
+msgid "إلغاء حجز"
+msgstr "Reservation cancelled"
+
+msgid "تعديل إداري"
+msgstr "Admin edit"
+
+msgid "تحديث سعر الصرف"
+msgstr "Exchange rate update"
+
+msgid "حذف السجلات المالية/التشغيلية غير مسموح"
+msgstr "Deleting financial/operational records is not allowed"
+
+msgid "مدير النظام"
+msgstr "System Admin"
+
+msgid "مدير"
+msgstr "Manager"
+
+msgid "مشغّل"
+msgstr "Operator"
+
+msgid "أمين صندوق"
+msgstr "Cashier"
+
+msgid "دولار أمريكي"
+msgstr "US Dollars"
+
+msgid "هل أنت متأكد؟"
+msgstr "Are you sure?"
+
+msgid "ليرة سورية"
+msgstr "Syrian Pounds"
+
+#, python-format
+msgid "%(h)d س %(m)d د"
+msgstr "%(h)dh %(m)dm"
+
+msgid "سعر الصرف غير محدد"
+msgstr "Exchange rate not set"
+
+msgid "نعم"
+msgstr "Yes"
+
+msgid "لا"
+msgstr "No"
+
+msgid "إضافة"
+msgstr "Add"
+
+msgid "لا توجد بيانات لعرضها."
+msgstr "No data to display."
+
+msgid "حفظ"
+msgstr "Save"
+
+msgid "تم الحفظ بنجاح."
+msgstr "Saved successfully."
+
+msgid "سجل التدقيق"
+msgstr "Audit log"
+
+msgid "الوقت"
+msgstr "Time"
+
+msgid "العملية"
+msgstr "Operation"
+
+msgid "الكيان"
+msgstr "Entity"
+
+msgid "التفاصيل"
+msgstr "Details"
+
+msgid "سعر الصرف: كم ليرة سورية تساوي 1 دولار أمريكي"
+msgstr "Exchange rate: how many Syrian Pounds equal 1 US Dollar"
+
+msgid "ملاحظة (اختياري)"
+msgstr "Note (optional)"
+
+msgid "المبلغ"
+msgstr "Amount"
+
+msgid "العملة"
+msgstr "Currency"
+
+msgid "سعر الصرف (ليرة سورية مقابل 1 دولار)"
+msgstr "Exchange rate (Syrian Pounds per 1 US Dollar)"
+
+msgid "ملاحظة"
+msgstr "Note"
+
+msgid "سعر الصرف يجب أن يكون أكبر من صفر."
+msgstr "The exchange rate must be greater than zero."
+
+msgid "سعر الصرف غير صالح."
+msgstr "Invalid exchange rate."
+
+msgid "تم تحديث سعر الصرف."
+msgstr "Exchange rate updated."
+
+msgid "أسعار الصرف"
+msgstr "Exchange rates"
+
+msgid "الاسم الكامل"
+msgstr "Full name"
+
+msgid "الهاتف"
+msgstr "Phone"
+
+msgid "البريد"
+msgstr "Email"
+
+msgid "ملاحظات"
+msgstr "Notes"
+
+msgid "رقم اللوحة"
+msgstr "Plate number"
+
+msgid "النوع"
+msgstr "Type"
+
+msgid "اللون"
+msgstr "Color"
+
+msgid "سيارة"
+msgstr "Car"
+
+msgid "دفع رباعي"
+msgstr "SUV"
+
+msgid "دراجة نارية"
+msgstr "Motorcycle"
+
+msgid "شاحنة صغيرة"
+msgstr "Small truck"
+
+msgid "العميل"
+msgstr "Customer"
+
+msgid "يُوحَّد تلقائيًا (أحرف كبيرة بدون مسافات)"
+msgstr "Normalized automatically (uppercase, no spaces)"
+
+msgid "رقم هاتف غير صالح"
+msgstr "Invalid phone number"
+
+msgid "السيارة لا تخص هذا العميل."
+msgstr "This vehicle does not belong to this customer."
+
+msgid "رقم اللوحة مطلوب."
+msgstr "Plate number is required."
+
+msgid "رقم اللوحة مسجل مسبقًا."
+msgstr "This plate number is already registered."
+
+msgid "العملاء"
+msgstr "Customers"
+
+msgid "بيانات العميل"
+msgstr "Customer details"
+
+msgid "السيارات"
+msgstr "Vehicles"
+
+msgid "بيانات السيارة"
+msgstr "Vehicle details"
+
+msgid "عدد السيارات"
+msgstr "Vehicles"
+
+msgid "اللوحة"
+msgstr "Plate"
+
+msgid "عرض"
+msgstr "View"
+
+#, python-format
+msgid "حفظ عميل %(name)s"
+msgstr "Saved customer %(name)s"
+
+#, python-format
+msgid "حفظ سيارة %(plate)s"
+msgstr "Saved vehicle %(plate)s"
+
+msgid "الحالة تُدار تلقائيًا أثناء الإشغال/الحجز."
+msgstr "The status is managed automatically while occupied/reserved."
+
+msgid "الرمز"
+msgstr "Code"
+
+msgid "العنوان"
+msgstr "Address"
+
+msgid "الوصف"
+msgstr "Description"
+
+msgid "موقف"
+msgstr "Parking facility"
+
+msgid "رقم المستوى"
+msgstr "Level number"
+
+msgid "رقم المكان"
+msgstr "Space number"
+
+msgid "الحالة"
+msgstr "Status"
+
+msgid "الموقف"
+msgstr "Parking facility"
+
+msgid "المستوى"
+msgstr "Level"
+
+msgid "عادي"
+msgstr "Standard"
+
+msgid "ذوي الاحتياجات"
+msgstr "Accessible"
+
+msgid "مميز"
+msgstr "VIP"
+
+msgid "شحن كهربائي"
+msgstr "EV charging"
+
+msgid "المنطقة"
+msgstr "Zone"
+
+msgid "المكان غير فعّال."
+msgstr "The space is inactive."
+
+msgid "الموقف غير فعّال."
+msgstr "The parking facility is inactive."
+
+msgid "المكان تحت الصيانة."
+msgstr "The space is under maintenance."
+
+msgid "يمكن تغيير الحالة يدويًا إلى متاح أو صيانة فقط."
+msgstr "The status can only be changed manually to available or maintenance."
+
+msgid "لا يمكن تغيير حالة مكان مشغول أو محجوز."
+msgstr "The status of an occupied or reserved space cannot be changed."
+
+#, python-format
+msgid "حالة المكان %(old)s -> %(new)s"
+msgstr "Space status %(old)s -> %(new)s"
+
+msgid "المواقف"
+msgstr "Parking facilities"
+
+msgid "بيانات الموقف"
+msgstr "Parking facility details"
+
+msgid "المستويات"
+msgstr "Levels"
+
+msgid "بيانات المستوى"
+msgstr "Level details"
+
+msgid "المناطق"
+msgstr "Zones"
+
+msgid "بيانات المنطقة"
+msgstr "Zone details"
+
+msgid "الأماكن"
+msgstr "Spaces"
+
+msgid "بيانات المكان"
+msgstr "Space details"
+
+msgid "المكان"
+msgstr "Space"
+
+#, python-format
+msgid "حفظ موقف %(code)s"
+msgstr "Saved parking facility %(code)s"
+
+#, python-format
+msgid "حفظ مكان %(space)s"
+msgstr "Saved space %(space)s"
+
+msgid "— اختر مكانًا —"
+msgstr "— Select a space —"
+
+msgid "المبلغ المستلم"
+msgstr "Amount received"
+
+msgid " - محجوز"
+msgstr " - reserved"
+
+msgid "السيارة غير مسجلة. يرجى تسجيلها أولًا عبر مدير النظام."
+msgstr ""
+"The vehicle is not registered. Please have an administrator register it "
+"first."
+
+msgid "وقت الدخول"
+msgstr "Entry time"
+
+msgid "وقت الخروج"
+msgstr "Exit time"
+
+msgid "الرسوم"
+msgstr "Fee"
+
+msgid "نشطة"
+msgstr "Active"
+
+msgid "مغلقة"
+msgstr "Closed"
+
+msgid "السيارة"
+msgstr "Vehicle"
+
+msgid "السيارة لديها جلسة نشطة بالفعل."
+msgstr "The vehicle already has an active session."
+
+msgid "المكان مشغول."
+msgstr "The space is occupied."
+
+#, python-format
+msgid "سيارة %(plate)s -> مكان %(space)s"
+msgstr "Vehicle %(plate)s -> space %(space)s"
+
+msgid "الجلسة مغلقة مسبقًا."
+msgstr "The session is already closed."
+
+msgid "الجلسة ليست نشطة (مغلقة أو بانتظار الدفع)."
+msgstr "The session is not active (closed or awaiting payment)."
+
+msgid "المكان محجوز لسيارة أخرى."
+msgstr "The space is reserved for another vehicle."
+
+msgid "تعذر تسجيل الدخول: تعارض مع جلسة نشطة."
+msgstr "Entry failed: conflicts with an active session."
+
+#, python-format
+msgid "خروج، الرسوم=%(fee)s"
+msgstr "Exit, fee=%(fee)s"
+
+msgid "الجلسات الحالية"
+msgstr "Current sessions"
+
+msgid "سجل الجلسات"
+msgstr "Session history"
+
+msgid "تسجيل دخول سيارة"
+msgstr "Register vehicle entry"
+
+msgid "تسجيل الدخول"
+msgstr "Sign in"
+
+msgid "تسجيل خروج"
+msgstr "Register exit"
+
+msgid "تأكيد الخروج"
+msgstr "Confirm exit"
+
+msgid "تأكيد تسجيل الخروج؟ سيتم تثبيت وقت الخروج والرسوم."
+msgstr "Confirm the exit? The exit time and fee will be fixed."
+
+msgid "الدخول"
+msgstr "Entry"
+
+msgid "المدة"
+msgstr "Duration"
+
+msgid "تسجيل دخول"
+msgstr "Register entry"
+
+msgid "تفاصيل"
+msgstr "Details"
+
+#, python-format
+msgid "تم تسجيل دخول %(plate)s إلى المكان %(space)s."
+msgstr "Entry of %(plate)s into space %(space)s was registered."
+
+#, python-format
+msgid "تم تسجيل الخروج. الرسوم المستحقة: %(fee)s"
+msgstr "Exit registered. Fee due: %(fee)s"
+
+msgid "خروج"
+msgstr "Exit"
+
+msgid "دفع"
+msgstr "Pay"
+
+msgid "الجلسات"
+msgstr "Sessions"
+
+msgid "الطريقة"
+msgstr "Method"
+
+msgid "وقت الدفع"
+msgstr "Payment time"
+
+msgid "المرجع"
+msgstr "Reference"
+
+msgid "سعر الصرف المطبّق"
+msgstr "Applied exchange rate"
+
+msgid "المبلغ بالدولار"
+msgstr "Amount in US Dollars"
+
+msgid "رقم الفاتورة"
+msgstr "Invoice number"
+
+msgid "الإجمالي"
+msgstr "Total"
+
+msgid "الإجمالي بالدولار"
+msgstr "Total in US Dollars"
+
+msgid "تاريخ الإصدار"
+msgstr "Issue date"
+
+msgid "نقدًا"
+msgstr "Cash"
+
+msgid "معلّقة"
+msgstr "Pending"
+
+msgid "مكتملة"
+msgstr "Completed"
+
+msgid "فاشلة"
+msgstr "Failed"
+
+msgid "مستردة"
+msgstr "Refunded"
+
+msgid "الجلسة"
+msgstr "Session"
+
+msgid "الفواتير غير قابلة للتعديل."
+msgstr "Invoices cannot be edited."
+
+msgid "لا يمكن تعديل دفعة مكتملة؛ استخدم عملية استرداد."
+msgstr "A completed payment cannot be edited; use a refund instead."
+
+msgid "المبلغ لا يمكن أن يكون سالبًا."
+msgstr "The amount cannot be negative."
+
+msgid "تم دفع هذه الجلسة مسبقًا."
+msgstr "This session has already been paid."
+
+#, python-format
+msgid "دفع %(amount)s للجلسة #%(session)s، فاتورة %(invoice)s"
+msgstr "Paid %(amount)s for session #%(session)s, invoice %(invoice)s"
+
+msgid "مبلغ غير صالح."
+msgstr "Invalid amount."
+
+#, python-format
+msgid "المبلغ غير صحيح. المبلغ المستحق: %(fee)s"
+msgstr "Incorrect amount. Amount due: %(fee)s"
+
+msgid "دفعة مكررة لهذه الجلسة."
+msgstr "Duplicate payment for this session."
+
+msgid "المدفوعات"
+msgstr "Payments"
+
+msgid "تسجيل دفعة"
+msgstr "Record a payment"
+
+msgid "تأكيد الدفع وإصدار الفاتورة"
+msgstr "Confirm payment and issue invoice"
+
+msgid "تأكيد استلام المبلغ وإغلاق الجلسة؟"
+msgstr "Confirm receipt of the amount and close the session?"
+
+msgid "الفواتير"
+msgstr "Invoices"
+
+msgid "التاريخ"
+msgstr "Date"
+
+msgid "الجلسات المستحقة"
+msgstr "Sessions due"
+
+#, python-format
+msgid "تم الدفع وإصدار الفاتورة %(invoice)s."
+msgstr "Payment received and invoice %(invoice)s issued."
+
+msgid "فاتورة"
+msgstr "Invoice"
+
+msgid "هذه الجلسة ليست بانتظار الدفع. سجّل الخروج أولًا أو الجلسة مغلقة."
+msgstr ""
+"This session is not awaiting payment. Register the exit first, or the "
+"session is closed."
+
+msgid "الجلسة ليست بانتظار الدفع."
+msgstr "The session is not awaiting payment."
+
+msgid "السعر اليومي يجب ألا يقل عن سعر الساعة."
+msgstr "The daily rate must not be lower than the hourly rate."
+
+msgid "سعر الساعة"
+msgstr "Hourly rate"
+
+msgid "السعر اليومي (سقف 24 ساعة)"
+msgstr "Daily rate (24-hour cap)"
+
+msgid "فترة السماح (دقيقة)"
+msgstr "Grace period (minutes)"
+
+msgid "الحد الأدنى للرسوم"
+msgstr "Minimum fee"
+
+msgid "فعّالة"
+msgstr "Active"
+
+msgid "وقت الخروج قبل وقت الدخول."
+msgstr "Exit time is before entry time."
+
+msgid "لا توجد قاعدة تسعير فعّالة لهذا الموقف."
+msgstr "There is no active pricing rule for this parking facility."
+
+#, python-format
+msgid ""
+"%(action)s قاعدة: ساعة=%(h)s يوم=%(d)s سماح=%(g)s أدنى=%(m)s فعّالة=%(a)s"
+msgstr ""
+"%(action)s rule: hour=%(h)s day=%(d)s grace=%(g)s min=%(m)s active=%(a)s"
+
+msgid "إنشاء"
+msgstr "Create"
+
+msgid "قواعد التسعير"
+msgstr "Pricing rules"
+
+msgid "قاعدة تسعير"
+msgstr "Pricing rule"
+
+msgid "السعر اليومي"
+msgstr "Daily rate"
+
+msgid "فترة السماح"
+msgstr "Grace period"
+
+msgid "الحد الأدنى"
+msgstr "Minimum"
+
+#, python-format
+msgid "%(n)s دقيقة"
+msgstr "%(n)s min"
+
+msgid "الإيرادات اليومية"
+msgstr "Daily revenue"
+
+msgid "الإيرادات الشهرية"
+msgstr "Monthly revenue"
+
+msgid "تقرير الجلسات"
+msgstr "Sessions report"
+
+msgid "السيارات الموجودة حاليًا"
+msgstr "Vehicles currently inside"
+
+msgid "إشغال الأماكن"
+msgstr "Space occupancy"
+
+msgid "تقرير المدفوعات"
+msgstr "Payments report"
+
+msgid "تقرير الحجوزات"
+msgstr "Reservations report"
+
+msgid "اليوم"
+msgstr "Day"
+
+msgid "عدد الدفعات"
+msgstr "Payments"
+
+msgid "الإيراد"
+msgstr "Revenue"
+
+msgid "الشهر"
+msgstr "Month"
+
+msgid "الخروج"
+msgstr "Exit"
+
+msgid "المدة حتى الآن"
+msgstr "Duration so far"
+
+msgid "الإشغال"
+msgstr "Occupancy"
+
+msgid "إجمالي المكتمل"
+msgstr "Completed total"
+
+msgid "البداية"
+msgstr "Start"
+
+msgid "النهاية"
+msgstr "End"
+
+msgid "من تاريخ"
+msgstr "From date"
+
+msgid "إلى تاريخ"
+msgstr "To date"
+
+msgid "الكل"
+msgstr "All"
+
+msgid "التقارير"
+msgstr "Reports"
+
+msgid "ملغى"
+msgstr "Cancelled"
+
+msgid "منفّذ"
+msgstr "Fulfilled"
+
+msgid "وقت النهاية يجب أن يكون بعد البداية."
+msgstr "The end time must be after the start time."
+
+msgid "لا يمكن الحجز في وقت ماضٍ."
+msgstr "Reservations cannot be made in the past."
+
+msgid "أقصى مدة للحجز 7 أيام."
+msgstr "The maximum reservation length is 7 days."
+
+msgid "يوجد حجز متداخل لهذا المكان في الفترة المحددة."
+msgstr ""
+"There is an overlapping reservation for this space in the selected period."
+
+msgid "المكان مشغول حاليًا."
+msgstr "The space is currently occupied."
+
+msgid "لا يمكن إلغاء هذا الحجز."
+msgstr "This reservation cannot be cancelled."
+
+msgid "الحجوزات"
+msgstr "Reservations"
+
+msgid "حجز جديد"
+msgstr "New reservation"
+
+msgid "إنشاء الحجز"
+msgstr "Create reservation"
+
+msgid "تم إنشاء الحجز."
+msgstr "Reservation created."
+
+msgid "منتهٍ (لم يُنفّذ)"
+msgstr "Expired (not used)"
+
+msgid "إلغاء"
+msgstr "Cancel"
+
+msgid "إلغاء هذا الحجز؟"
+msgstr "Cancel this reservation?"
+
+msgid "تم إلغاء الحجز."
+msgstr "Reservation cancelled."
+
+msgid "غير مصرح"
+msgstr "Not authorized"
+
+msgid "غير مصرح لك بالوصول."
+msgstr "You are not authorized to access this."
+
+msgid "الرئيسية"
+msgstr "Home"
+
+msgid "ليست لديك صلاحية للوصول إلى هذه الصفحة."
+msgstr "You do not have permission to access this page."
+
+msgid "العودة للرئيسية"
+msgstr "Back to home"
+
+msgid "غير موجود"
+msgstr "Not found"
+
+msgid "الصفحة غير موجودة."
+msgstr "The page does not exist."
+
+msgid "الصفحة غير موجودة"
+msgstr "Page not found"
+
+msgid "جلسات بانتظار الدفع"
+msgstr "Sessions awaiting payment"
+
+msgid "تسجيل الخروج"
+msgstr "Sign out"
+
+msgid "لوحة التحكم"
+msgstr "Dashboard"
+
+msgid "الإيرادات - آخر 7 أيام"
+msgstr "Revenue - last 7 days"
+
+msgid "من"
+msgstr "of"
+
+msgid "مكان"
+msgstr "spaces"
+
+msgid "توزيع حالات الأماكن"
+msgstr "Space status distribution"
+
+msgid "آخر العمليات"
+msgstr "Recent operations"
+
+msgid "لا توجد عمليات بعد."
+msgstr "No operations yet."
+
+msgid "سعر الصرف الحالي"
+msgstr "Current exchange rate"
+
+msgid "آخر تحديث:"
+msgstr "Last update:"
+
+msgid "لم يتم تحديد سعر الصرف بعد."
+msgstr "The exchange rate has not been set yet."
+
+msgid "تعديل / تحويل العملات"
+msgstr "Edit / convert currencies"
+
+msgid "تحويل العملات"
+msgstr "Convert currencies"
+
+msgid "بحث"
+msgstr "Search"
+
+msgid "اكتب للبحث..."
+msgstr "Type to search..."
+
+msgid "تصفية"
+msgstr "Filter"
+
+msgid "السابق"
+msgstr "Previous"
+
+msgid "التالي"
+msgstr "Next"
+
+msgid "سعر الصرف الحالي (يظهر للجميع)"
+msgstr "Current exchange rate (visible to everyone)"
+
+msgid ""
+"لم يتم تحديد سعر الصرف بعد. تظهر المبالغ بالليرة السورية فقط حتى يُحدَّد."
+msgstr ""
+"The exchange rate has not been set yet. Amounts are shown in Syrian Pounds "
+"only until it is set."
+
+msgid ""
+"كل المبالغ في النظام تُحفظ بالليرة السورية وتُعرض مع ما يقابلها بالدولار "
+"الأمريكي حسب هذا السعر. عند الدفع يُحفظ السعر المستخدم مع الدفعة والفاتورة."
+msgstr ""
+"All amounts in the system are stored in Syrian Pounds and shown together "
+"with their US Dollar equivalent at this rate. When a payment is made, the "
+"rate used is saved with the payment and invoice."
+
+msgid "محوّل العملات"
+msgstr "Currency converter"
+
+msgid "تحويل"
+msgstr "Convert"
+
+msgid "تأكيد تحديث سعر الصرف؟ سيُطبَّق على كل العمليات الجديدة."
+msgstr ""
+"Confirm the exchange rate update? It will apply to all new operations."
+
+msgid "حفظ سعر الصرف"
+msgstr "Save exchange rate"
+
+msgid "يمكن لمدير النظام أو المدير فقط تحديث سعر الصرف."
+msgstr "Only the system admin or a manager can update the exchange rate."
+
+msgid "سجل أسعار الصرف"
+msgstr "Exchange rate history"
+
+msgid "سعر الصرف (ليرة سورية لكل 1 دولار أمريكي)"
+msgstr "Exchange rate (Syrian Pounds per 1 US Dollar)"
+
+msgid "بواسطة"
+msgstr "By"
+
+msgid "الحالي"
+msgstr "Current"
+
+msgid "لا يوجد سجل بعد."
+msgstr "No history yet."
+
+msgid "لا توجد سيارات."
+msgstr "No vehicles."
+
+msgid "عربي"
+msgstr "AR"
+
+msgid "التشغيل"
+msgstr "Operations"
+
+msgid "المالية"
+msgstr "Finance"
+
+msgid "البيانات"
+msgstr "Data"
+
+msgid "التسعير"
+msgstr "Pricing"
+
+msgid "الإدارة"
+msgstr "Administration"
+
+msgid "طباعة"
+msgstr "Print"
+
+msgid "العميل:"
+msgstr "Customer:"
+
+msgid "مرجع الدفع"
+msgstr "Payment reference"
+
+msgid "دخول"
+msgstr "Entry"
+
+msgid "المبلغ المستحق:"
+msgstr "Amount due:"
+
+msgid "يجب أن يطابق المبلغ المدخل الرسوم المحسوبة، وإلا تُرفض العملية."
+msgstr ""
+"The amount entered must match the calculated fee, otherwise the operation is"
+" rejected."
+
+msgid "نظام إدارة المواقف"
+msgstr "Parking management system"
+
+msgid "اسم المستخدم أو كلمة المرور غير صحيحة."
+msgstr "Incorrect username or password."
+
+msgid "اسم المستخدم"
+msgstr "Username"
+
+msgid "تصدير"
+msgstr "Export"
+
+msgid "لا توجد بيانات ضمن هذه الفلاتر."
+msgstr "No data for these filters."
+
+msgid "جلسة"
+msgstr "Session"
+
+msgid "التسعير المطبّق"
+msgstr "Applied pricing"
+
+msgid "ساعة"
+msgstr "Hour"
+
+msgid "يوم"
+msgstr "Day"
+
+msgid "سماح"
+msgstr "Grace"
+
+msgid "د · أدنى"
+msgstr "min · minimum"
+
+msgid "المكان:"
+msgstr "Space:"
+
+msgid "الدخول:"
+msgstr "Entry:"
+
+msgid "الآن:"
+msgstr "Now:"
+
+msgid "الرسوم الحالية:"
+msgstr "Current fee:"
+
+msgid "تُحسب الرسوم من الخادم عند التأكيد وتُثبَّت."
+msgstr "The fee is calculated by the server at confirmation and then fixed."
+
+msgid "آخر 7 أيام"
+msgstr "Last 7 days"
+
+msgid "آخر 30 يومًا"
+msgstr "Last 30 days"
+
+msgid "آخر 90 يومًا"
+msgstr "Last 90 days"
+
+msgid "هذا الشهر"
+msgstr "This month"
+
+msgid "هذه السنة"
+msgstr "This year"
+
+msgid "فترة مخصصة"
+msgstr "Custom range"
+
+msgid "إجمالي الأماكن"
+msgstr "Total spaces"
+
+msgid "الأماكن المحجوزة"
+msgstr "Reserved spaces"
+
+msgid "أماكن الصيانة"
+msgstr "Maintenance spaces"
+
+msgid "الجلسات النشطة"
+msgstr "Active sessions"
+
+#, python-format
+msgid "بانتظار الدفع: %(n)s"
+msgstr "Awaiting payment: %(n)s"
+
+msgid "إيراد الشهر"
+msgstr "Monthly revenue"
+
+msgid "تغيير حالة مكان"
+msgstr "Space status change"
+
+msgid "تعديل حجز"
+msgstr "Reservation updated"
+
+msgid "تحويل حجز إلى جلسة"
+msgstr "Reservation converted to session"
+
+msgid "تصدير بيانات"
+msgstr "Data export"
+
+msgid "الفترة"
+msgstr "Period"
+
+msgid "تطبيق"
+msgstr "Apply"
+
+msgid "لا توجد إيرادات ضمن هذه الفترة."
+msgstr "No revenue in this period."
+
+msgid "إشغال المواقف"
+msgstr "Parking occupancy"
+
+msgid "لا توجد أماكن بعد."
+msgstr "No spaces yet."
+
+msgid "الإيرادات الشهرية (آخر 12 شهرًا)"
+msgstr "Monthly revenue (last 12 months)"
+
+msgid "لا توجد إيرادات شهرية بعد."
+msgstr "No monthly revenue yet."
+
+msgid "مدة الوقوف"
+msgstr "Parking duration"
+
+msgid "تفاصيل الجلسة"
+msgstr "Session details"
+
+msgid "حجز"
+msgstr "Reservation"
+
+msgid "فترة الحجز"
+msgstr "Reservation period"
+
+msgid "تسجيل دخول إلى هذا المكان"
+msgstr "Register entry to this space"
+
+msgid "خريطة المواقف"
+msgstr "Parking map"
+
+msgid "عرض القائمة"
+msgstr "List view"
+
+msgid "تحديث"
+msgstr "Refresh"
+
+msgid "كل المواقف"
+msgstr "All parking facilities"
+
+msgid "لا توجد أماكن في هذه المنطقة."
+msgstr "There are no spaces in this zone."
+
+msgid "لا توجد مناطق في هذا المستوى."
+msgstr "There are no zones on this level."
+
+msgid "لا توجد مستويات لهذا الموقف."
+msgstr "This parking facility has no levels."
+
+msgid "لا توجد مواقف فعّالة."
+msgstr "There are no active parking facilities."
+
+msgid "تعذر تحميل بيانات المكان."
+msgstr "Could not load the space details."
+
+msgid "دقيقة"
+msgstr "minutes"
+
+msgid "ضمن فترة السماح: لا توجد رسوم."
+msgstr "Within the grace period: no fee."
+
+msgid "سعر اليوم الكامل"
+msgstr "full-day rate"
+
+msgid "ساعة (كل ساعة بدأت تُحسب كاملة)"
+msgstr "hour(s) (every started hour is charged in full)"
+
+msgid "طُبّق السقف اليومي على ساعات اليوم الأخير."
+msgstr "The daily cap was applied to the hours of the last day."
+
+msgid "طُبّق الحد الأدنى لأن المجموع أقل منه."
+msgstr "The minimum fee was applied because the total was lower."
+
+msgid "الرسوم المستحقة"
+msgstr "Fee due"
+
+msgid "تفاصيل التسعير"
+msgstr "Pricing details"
+
+msgid "البحث عن السيارة برقم اللوحة"
+msgstr "Find the vehicle by plate number"
+
+msgid "هذه السيارة لديها جلسة مفتوحة بالفعل ولا يمكن تسجيل دخول جديد لها."
+msgstr ""
+"This vehicle already has an open session, so a new entry cannot be "
+"registered."
+
+msgid "عرض الجلسة"
+msgstr "View session"
+
+msgid "لهذه السيارة حجوزات قائمة:"
+msgstr "This vehicle has existing reservations:"
+
+msgid "تسجيل سيارة"
+msgstr "Register vehicle"
+
+msgid "تأكيد تسجيل الدخول؟"
+msgstr "Confirm the entry?"
+
+msgid "اختيار المكان وتأكيد الدخول"
+msgstr "Choose a space and confirm entry"
+
+msgid "محجوز لك"
+msgstr "Reserved for you"
+
+msgid "لا توجد أماكن متاحة حاليًا."
+msgstr "No spaces are available right now."
+
+msgid "ملخص قبل التأكيد"
+msgstr "Summary before confirming"
+
+msgid "تأكيد تسجيل الدخول"
+msgstr "Confirm entry"
+
+msgid "بيانات الحجز لا تطابق السيارة أو المكان."
+msgstr "The reservation does not match the vehicle or the space."
+
+#, python-format
+msgid "حجز #%(res)s -> جلسة #%(session)s"
+msgstr "Reservation #%(res)s -> session #%(session)s"
+
+msgid "الحجز بدأ بالفعل: يمكن تعديل وقت النهاية فقط."
+msgstr ""
+"The reservation has already started: only the end time can be changed."
+
+msgid "منتهٍ"
+msgstr "Expired"
+
+msgid "لا يمكن تعديل هذا الحجز."
+msgstr "This reservation cannot be edited."
+
+msgid "وقت النهاية يجب أن يكون في المستقبل."
+msgstr "The end time must be in the future."
+
+#, python-format
+msgid "%(before)s إلى %(after)s"
+msgstr "%(before)s to %(after)s"
+
+msgid "لا يمكن تحويل هذا الحجز (ليس فعّالًا)."
+msgstr "This reservation cannot be converted (it is not active)."
+
+msgid "انتهى وقت الحجز."
+msgstr "The reservation time has ended."
+
+msgid "الحجز لم يحن وقته بعد."
+msgstr "It is not yet time for this reservation."
+
+msgid "قادم"
+msgstr "Upcoming"
+
+msgid "نشط"
+msgstr "Active"
+
+msgid "تعديل الحجز"
+msgstr "Edit reservation"
+
+msgid "تم تعديل الحجز."
+msgstr "Reservation updated."
+
+msgid "#"
+msgstr "#"
+
+msgid "تم تحويل الحجز إلى جلسة وقوف."
+msgstr "The reservation was converted to a parking session."
+
+msgid "تحويل إلى جلسة"
+msgstr "Convert to session"
+
+msgid "تحويل الحجز إلى جلسة وقوف الآن؟"
+msgstr "Convert the reservation to a parking session now?"
+
+msgid "تحويل الحجز إلى جلسة"
+msgstr "Convert reservation to session"
+
+msgid "تقارير الإيرادات"
+msgstr "Revenue reports"
+
+msgid "تقارير المواقف"
+msgstr "Parking reports"
+
+msgid "تقارير الجلسات"
+msgstr "Session reports"
+
+msgid "تقارير المدفوعات"
+msgstr "Payment reports"
+
+msgid "تقارير الحجوزات"
+msgstr "Reservation reports"
+
+msgid "الإيرادات الأسبوعية"
+msgstr "Weekly revenue"
+
+msgid "إيرادات فترة مخصصة"
+msgstr "Custom-range revenue"
+
+msgid "ملخص الجلسات"
+msgstr "Sessions summary"
+
+msgid "ملخص المدفوعات والإيراد النقدي"
+msgstr "Payments and cash revenue summary"
+
+msgid "بداية الأسبوع (الاثنين)"
+msgstr "Week start (Monday)"
+
+msgid "إجمالي الإيراد"
+msgstr "Total revenue"
+
+msgid "متوسط الدفعة"
+msgstr "Average payment"
+
+msgid "إجمالي الجلسات"
+msgstr "Total sessions"
+
+msgid "الجلسات المكتملة (مغلقة)"
+msgstr "Completed (closed) sessions"
+
+msgid "متوسط مدة الوقوف (للجلسات التي خرجت)"
+msgstr "Average parking duration (sessions that exited)"
+
+msgid "المؤشر"
+msgstr "Indicator"
+
+msgid "القيمة"
+msgstr "Value"
+
+msgid "العدد"
+msgstr "Count"
+
+msgid "إجمالي الإيراد النقدي"
+msgstr "Total cash revenue"
+
+msgid "تاريخ البداية يجب ألا يكون بعد تاريخ النهاية."
+msgstr "The start date must not be after the end date."
+
+msgid "تصدير CSV"
+msgstr "Export CSV"
+
+msgid "تم عرض أول الصفوف فقط. صدّر CSV للحصول على كل البيانات."
+msgstr "Only the first rows are shown. Export CSV to get all the data."
+
+#, python-format
+msgid "حفظ مستوى %(name)s"
+msgstr "Saved level %(name)s"
+
+#, python-format
+msgid "حفظ منطقة %(name)s"
+msgstr "Saved zone %(name)s"
+
+msgid "تأكيد العملية"
+msgstr "Confirm the operation"
+
+msgid "تراجع"
+msgstr "Go back"
+
+msgid "تأكيد"
+msgstr "Confirm"
+
+msgid "تبديل المظهر بين الفاتح والداكن"
+msgstr "Toggle light/dark theme"
+
+msgid "آخر جلسات الوقوف"
+msgstr "Recent parking sessions"
+
+msgid "آخر الحجوزات"
+msgstr "Recent reservations"
+
+msgid "آخر الفواتير"
+msgstr "Recent invoices"
+
+msgid "حساب المستخدم"
+msgstr "User account"
+
+msgid "حساب البوابة المرتبط بالعميل (اختياري)"
+msgstr "Linked portal account (optional)"
+
+msgid "عميل"
+msgstr "Customer"
+
+msgid "بوابة العملاء"
+msgstr "Customer Portal"
+
+msgid "إنشاء حساب"
+msgstr "Create an account"
+
+msgid "إنشاء الحساب"
+msgstr "Create account"
+
+msgid "ليس لديك حساب؟"
+msgstr "No account yet?"
+
+msgid "لديك حساب؟"
+msgstr "Have an account?"
+
+msgid "تأكيد كلمة المرور"
+msgstr "Confirm password"
+
+msgid "رقم اللوحة (اختياري)"
+msgstr "Plate number (optional)"
+
+msgid "اسم المستخدم مستخدم مسبقًا."
+msgstr "This username is already taken."
+
+msgid "كلمتا المرور غير متطابقتين."
+msgstr "Passwords do not match."
+
+msgid "هذا الحساب يخص بوابة العملاء — سجّل الدخول من بوابة العملاء."
+msgstr "This account belongs to the customer portal — sign in there."
+
+msgid "مرحبًا"
+msgstr "Welcome"
+
+msgid "تصفح المواقف والحجز سيصل قريبًا."
+msgstr "Browsing and booking are coming soon."
+
+msgid "محاولات كثيرة من هذا الجهاز. انتظر قليلًا ثم أعد المحاولة."
+msgstr "Too many attempts from this device. Wait a moment and try again."
+
+msgid "محاولات دخول كثيرة. انتظر عشر دقائق ثم أعد المحاولة."
+msgstr "Too many login attempts. Wait ten minutes and try again."
+
+msgid "العودة إلى بوابة العملاء"
+msgstr "Back to the customer portal"
+
+msgid "تصفح المواقف"
+msgstr "Browse parking"
+
+msgid "لا توجد مواقف متاحة حاليًا."
+msgstr "No parking lots available right now."
+
+msgid "تقدير التكلفة"
+msgstr "Cost estimate"
+
+msgid "الأسعار غير محددة لهذا الموقف."
+msgstr "No pricing is set for this facility."
+
+msgid "سياراتي"
+msgstr "My vehicles"
+
+msgid "حجوزاتي"
+msgstr "My reservations"
+
+msgid "قادمة"
+msgstr "Upcoming"
+
+msgid "سابقة"
+msgstr "Past"
+
+msgid "لا توجد حجوزات."
+msgstr "No reservations."
+
+msgid "لا توجد سيارات مسجلة لحسابك."
+msgstr "No vehicles are registered on your account."
+
+msgid "اختياري: حدّد مستوى لتضييق قائمة الأماكن."
+msgstr "Optional: pick a level to narrow the space list."
+
+msgid "تحديث الأماكن"
+msgstr "Refresh spaces"
+
+msgid "التكلفة التقديرية"
+msgstr "Estimated cost"
+
+msgid "احسب التكلفة"
+msgstr "Calculate cost"
+
+msgid "محاولات حجز كثيرة. انتظر عشر دقائق ثم أعد المحاولة."
+msgstr "Too many booking attempts. Wait ten minutes and try again."
+
+msgid "جلساتي"
+msgstr "My sessions"
+
+msgid "فواتيري ومدفوعاتي"
+msgstr "My invoices & payments"
+
+msgid "لا توجد جلسات."
+msgstr "No sessions."
+
+msgid "حالة الدفع"
+msgstr "Payment status"
+
+msgid "لا توجد فواتير."
+msgstr "No invoices."
+
+msgid "الملف الشخصي"
+msgstr "My profile"
+
+msgid "حفظ التغييرات"
+msgstr "Save changes"
+
+msgid "تم حفظ الملف الشخصي."
+msgstr "Profile saved."
+
+msgid "إضافة سيارة"
+msgstr "Add vehicle"
+
+msgid "تمت إضافة السيارة."
+msgstr "Vehicle added."
+
+msgid "تغيير كلمة المرور"
+msgstr "Change password"
+
+msgid "كلمة المرور الحالية"
+msgstr "Current password"
+
+msgid "تأكيد كلمة المرور الجديدة"
+msgstr "Confirm the new password"
+
+msgid "لا يوجد ملف عميل مرتبط بهذا الحساب."
+msgstr "No customer profile is linked to this account."
+
+msgid "محاولات كثيرة. انتظر عشر دقائق ثم أعد المحاولة."
+msgstr "Too many attempts. Wait ten minutes and try again."
+
+msgid "تم تغيير كلمة المرور."
+msgstr "Password changed."
+
+msgid "خطأ في الخادم"
+msgstr "Server error"
+
+msgid "حدث خطأ غير متوقع"
+msgstr "Something went wrong"
+
+msgid "حدث خطأ غير متوقع. تم تسجيل المشكلة وسنعالجها."
+msgstr "Something went wrong. The issue has been logged and will be handled."
+
+msgid "تم تسجيل المشكلة وسنعالجها في أقرب وقت."
+msgstr "The issue has been logged and will be fixed as soon as possible."
+
+
+# Customer portal UI refresh
+
+msgid "إدارة السيارات"
+msgstr "Manage vehicles"
+
+msgid "إدارة سريعة"
+msgstr "Quick management"
+
+msgid "ابدأ الحجز"
+msgstr "Start booking"
+
+msgid "احجز الآن"
+msgstr "Book now"
+
+msgid "احجز مكان الوقوف مسبقاً لتصل وأنت مطمئن أن مكانك بانتظارك."
+msgstr "Reserve your parking space in advance and arrive knowing your spot is waiting."
+
+msgid "احجز مكانك بخطوات بسيطة"
+msgstr "Book your space in a few simple steps"
+
+msgid "اختر الخدمة التي تريدها للمتابعة."
+msgstr "Choose a service to continue."
+
+msgid "اختر الموقع الأنسب لك وتعرّف على الأماكن المتاحة."
+msgstr "Choose the most convenient location and see available spaces."
+
+msgid "استكشف المواقف"
+msgstr "Explore parking"
+
+msgid "اكتشف المواقع والأماكن المتاحة"
+msgstr "Discover locations and available spaces"
+
+msgid "اكتشف المواقف"
+msgstr "Explore parking facilities"
+
+msgid "الوصول السريع"
+msgstr "Quick access"
+
+msgid "تابع مواعيد وحالة حجوزاتك"
+msgstr "Track your bookings and their status"
+
+msgid "تنقّل أسهل. موقف أذكى."
+msgstr "Easier journeys. Smarter parking."
+
+msgid "حجوزات آمنة وسهلة"
+msgstr "Safe and easy reservations"
+
+msgid "حسابي"
+msgstr "My account"
+
+msgid "راجع الفواتير والمدفوعات"
+msgstr "Review invoices and payments"
+
+msgid "عرض تفاصيل الموقف"
+msgstr "View facility details"
+
+msgid "فواتيري"
+msgstr "My invoices"
+
+msgid "كل ما تحتاجه لركن سيارتك وإدارة حجوزاتك، في مكان واحد."
+msgstr "Everything you need to park your car and manage your reservations in one place."
+
+msgid "لم تضف سيارة إلى حسابك بعد."
+msgstr "You have not added a vehicle to your account yet."
+
+msgid "لوحة العميل"
+msgstr "Customer dashboard"
+
+msgid "متاح للحجز"
+msgstr "Available for booking"
+
+msgid "مرحباً بعودتك"
+msgstr "Welcome back"
+
+msgid "وفّر وقتك"
+msgstr "Save time"
+
+msgid "يرجى العودة لاحقاً للاطلاع على المواقع المتاحة."
+msgstr "Please check back later for available locations."
+
+msgid "تنقل العملاء"
+msgstr "Customer navigation"

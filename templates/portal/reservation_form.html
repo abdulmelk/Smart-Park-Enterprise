@@ -1,0 +1,77 @@
+{% extends "portal/base.html" %}{% load i18n %}{% load core_tags %}
+{% block title %}{% trans 'حجز جديد' %}{% endblock %}
+{% block extra_js %}
+<script>
+(function () {
+  var form = document.querySelector('#reservation-form');
+  if (!form) return;
+  var selectors = form.querySelectorAll('[data-portal-cascade="1"]');
+  selectors.forEach(function (select) {
+    select.addEventListener('change', function () {
+      var update = form.querySelector('input[name="update"]');
+      if (!update) {
+        update = document.createElement('input');
+        update.type = 'hidden';
+        update.name = 'update';
+        update.value = '1';
+        form.appendChild(update);
+      }
+      form.method = 'get';
+      form.submit();
+    });
+  });
+})();
+</script>
+{% endblock %}
+{% block content %}
+<div class="portal-page">
+  {% include "portal/partials/nav.html" %}
+  <main class="portal-container portal-inner">
+  <div class="card"><div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="sp-brand p-0"><span class="sp-logo">P</span><span>SmartPark — {% trans 'بوابة العملاء' %}</span></div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'portal_reservations' %}"><i class="bi bi-calendar-check"></i> {% trans 'حجوزاتي' %}</a>
+        <form method="post" action="{% url 'portal_logout' %}">{% csrf_token %}<button class="btn btn-outline-secondary btn-sm" type="submit">{% trans 'تسجيل الخروج' %}</button></form>
+      </div>
+    </div>
+    <h1 class="h5 mb-3">{% trans 'حجز جديد' %}</h1>
+    {% for m in messages %}<div class="alert alert-{{ m.tags|default:'info' }}">{{ m }}</div>{% endfor %}
+    {% if not has_vehicles %}<div class="alert alert-warning">{% trans 'لا توجد سيارات مسجلة لحسابك.' %}</div>{% endif %}
+    <form method="post" action="" id="reservation-form">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="mb-2"><label class="form-label">{{ form.facility.label }}</label>{{ form.facility }}
+        {% if form.facility.errors %}<div class="text-danger small">{{ form.facility.errors }}</div>{% endif %}</div>
+      <div class="mb-2"><label class="form-label">{{ form.level.label }}</label>{{ form.level }}
+        <div class="form-text">{% trans 'اختياري: حدّد مستوى لتضييق قائمة الأماكن.' %}</div>
+        {% if form.level.errors %}<div class="text-danger small">{{ form.level.errors }}</div>{% endif %}</div>
+      <div class="mb-2 d-flex gap-2 align-items-end flex-wrap">
+        <div class="flex-grow-1"><label class="form-label">{{ form.parking_space.label }}</label>{{ form.parking_space }}
+          {% if form.parking_space.errors %}<div class="text-danger small">{{ form.parking_space.errors }}</div>{% endif %}</div>
+        <button class="btn btn-outline-secondary" formmethod="get" name="update" value="1" type="submit">{% trans 'تحديث الأماكن' %}</button>
+      </div>
+      <div class="mb-2"><label class="form-label">{{ form.vehicle.label }}</label>{{ form.vehicle }}
+        {% if form.vehicle.errors %}<div class="text-danger small">{{ form.vehicle.errors }}</div>{% endif %}</div>
+      <div class="row g-2 mb-3">
+        <div class="col-sm-6"><label class="form-label">{{ form.start_time.label }}</label>{{ form.start_time }}
+          {% if form.start_time.errors %}<div class="text-danger small">{{ form.start_time.errors }}</div>{% endif %}</div>
+        <div class="col-sm-6"><label class="form-label">{{ form.end_time.label }}</label>{{ form.end_time }}
+          {% if form.end_time.errors %}<div class="text-danger small">{{ form.end_time.errors }}</div>{% endif %}</div>
+      </div>
+      {% if estimate %}
+      <div class="card mb-3"><div class="card-header">{% trans 'التكلفة التقديرية' %}</div><div class="card-body">
+        {% include "partials/fee_breakdown.html" with bd=estimate %}
+      </div></div>
+      {% elif preview_requested %}
+      <div class="alert alert-warning">{% trans 'الأسعار غير محددة لهذا الموقف.' %}</div>
+      {% endif %}
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-primary" formmethod="get" name="preview" value="1" type="submit">{% trans 'احسب التكلفة' %}</button>
+        <button class="btn btn-primary" type="submit" {% if not has_vehicles %}disabled{% endif %}>{% trans 'إنشاء الحجز' %}</button>
+      </div>
+    </form>
+  </div></div>
+</main>
+</div>
+{% endblock %}
+

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}{% load core_tags %}{% block title %}{% trans 'جلسة' %} #{{ object.pk }}{% endblock %}
+{% block content %}
+<div class="card"><div class="card-body">
+  <div class="d-flex justify-content-between"><h1 class="h5">{% trans 'جلسة' %} #{{ object.pk }} {{ status_html }}</h1>
+    <div>{% if object.status == 'active' and perms.core.register_exit %}<a class="btn btn-warning btn-sm" href="{% url 'session_exit' object.pk %}">{% trans 'تسجيل خروج' %}</a>{% endif %}
+    {% if object.status == 'pending_payment' and perms.core.process_payment %}<a class="btn btn-success btn-sm" href="{% url 'session_pay' object.pk %}">{% trans 'دفع' %}</a>{% endif %}</div></div>
+  <dl class="row mb-0">
+    <dt class="col-sm-3">{% trans 'السيارة' %}</dt><dd class="col-sm-9 ltr">{{ object.vehicle.plate_number }}</dd>
+    <dt class="col-sm-3">{% trans 'العميل' %}</dt><dd class="col-sm-9">{{ object.vehicle.customer.full_name }} — {{ object.vehicle.customer.phone }}</dd>
+    <dt class="col-sm-3">{% trans 'المكان' %}</dt><dd class="col-sm-9">{{ object.parking_space }} ({{ object.parking_space.facility }})</dd>
+    <dt class="col-sm-3">{% trans 'الدخول' %}</dt><dd class="col-sm-9"><bdi>{{ object.entry_time|date:"Y-m-d H:i" }}</bdi></dd>
+    <dt class="col-sm-3">{% trans 'الخروج' %}</dt><dd class="col-sm-9">{{ object.exit_time|date:"Y-m-d H:i"|default:"—" }}</dd>
+    <dt class="col-sm-3">{% trans 'الرسوم' %}</dt><dd class="col-sm-9">{{ fee|money }}</dd>
+    <dt class="col-sm-3">{% trans 'التسعير المطبّق' %}</dt><dd class="col-sm-9 small text-muted">{% trans 'ساعة' %} {{ object.applied_hourly_rate|money }} · {% trans 'يوم' %} {{ object.applied_daily_rate|money }} · {% trans 'سماح' %} {{ object.applied_grace_period }} {% trans 'د · أدنى' %} {{ object.applied_minimum_fee|money }}</dd>
+  </dl>
+  <h2 class="h6 mt-3">{% trans 'تفاصيل التسعير' %}</h2>{% include "partials/fee_breakdown.html" %}
+  {% if payments %}<hr><h2 class="h6">{% trans 'المدفوعات' %}</h2><ul class="mb-0">{% for p in payments %}<li>{{ p.reference_number }} — {{ p.amount|money_usd:p.amount_usd }} ({{ p.get_status_display }}){% if p.invoice and perms.core.view_invoices %} — <a href="{% url 'invoice_detail' p.invoice.pk %}">{{ p.invoice.invoice_number }}</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
+</div></div>
+{% endblock %}

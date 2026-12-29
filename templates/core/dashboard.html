@@ -1,0 +1,80 @@
+{% extends "base.html" %}{% load i18n %}{% load core_tags %}
+{% block title %}{% trans 'لوحة التحكم' %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><h1>{% trans 'لوحة التحكم' %}</h1></div>
+
+<form method="get" id="dashFilters" class="card card-body mb-3"><div class="row g-2 align-items-end">
+  <div class="col-6 col-md-3"><label class="form-label">{% trans 'الفترة' %}</label>
+    <select name="period" class="form-select" data-autosubmit>{% for k, l in periods %}<option value="{{ k }}" {% if k == period %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-md-3"><label class="form-label">{% trans 'الموقف' %}</label>
+    <select name="facility" class="form-select" data-autosubmit><option value="">{% trans 'الكل' %}</option>{% for f in facilities %}<option value="{{ f.pk }}" {% if facility and facility.pk == f.pk %}selected{% endif %}>{{ f.name }}</option>{% endfor %}</select></div>
+  {% if period == 'custom' %}
+  <div class="col-6 col-md-2"><label class="form-label">{% trans 'من تاريخ' %}</label><input type="date" name="date_from" value="{{ date_from|date:'Y-m-d' }}" class="form-control"></div>
+  <div class="col-6 col-md-2"><label class="form-label">{% trans 'إلى تاريخ' %}</label><input type="date" name="date_to" value="{{ date_to|date:'Y-m-d' }}" class="form-control"></div>
+  <div class="col-auto"><button class="btn btn-outline-secondary" type="submit" data-no-loading>{% trans 'تطبيق' %}</button></div>
+  {% endif %}
+  <div class="col-auto ms-auto small text-muted align-self-center"><bdi>{{ date_from|date:"Y-m-d" }}</bdi> → <bdi>{{ date_to|date:"Y-m-d" }}</bdi></div>
+</div></form>
+
+<div class="row g-3 mb-3">
+  {% for c in cards %}<div class="col-6 col-md-4 {% if can_revenue %}col-xl-3{% else %}col-xl-2{% endif %}"><div class="card h-100"><div class="card-body">
+    <div class="d-flex justify-content-between align-items-start"><span class="stat-label">{{ c.label }}</span><span class="stat-icon tone-{{ c.tone }}"><i class="bi {{ c.icon }}"></i></span></div>
+    <div class="stat-value">{{ c.value }}</div>
+    {% if c.sub %}<div class="stat-sub">{{ c.sub }}</div>{% endif %}
+  </div></div></div>{% endfor %}
+</div>
+
+<div class="row g-3 mb-3">
+  {% if can_revenue %}
+  <div class="col-12 col-lg-8"><div class="card h-100"><div class="card-body">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+      <div><h2 class="h6 mb-1">{% trans 'الإيرادات اليومية' %}</h2><div class="stat-value mb-0">{{ period_revenue }}</div></div>
+      <span class="pill pill-secondary">{{ period_payments }} {% trans 'دفعة' %}</span></div>
+    {% if charts.daily.has_data %}<div class="chart-box"><canvas id="cDaily"></canvas></div>
+    {% else %}<div class="empty-state"><i class="bi bi-graph-up"></i>{% trans 'لا توجد إيرادات ضمن هذه الفترة.' %}</div>{% endif %}
+  </div></div></div>
+  {% endif %}
+  <div class="col-12 {% if can_revenue %}col-lg-4{% endif %}"><div class="card h-100"><div class="card-body">
+    <h2 class="h6">{% trans 'إشغال المواقف' %} <span class="text-dark fw-semibold">({{ occupancy_pct }}%)</span></h2>
+    {% if charts.occupancy.has_data %}<div class="chart-box"><canvas id="cOcc"></canvas></div>
+    {% else %}<div class="empty-state"><i class="bi bi-p-square"></i>{% trans 'لا توجد أماكن بعد.' %}</div>{% endif %}
+  </div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  {% if can_revenue %}
+  <div class="col-12 col-lg-8"><div class="card h-100"><div class="card-body">
+    <h2 class="h6">{% trans 'الإيرادات الشهرية (آخر 12 شهرًا)' %}</h2>
+    {% if charts.monthly.has_data %}<div class="chart-box"><canvas id="cMonthly"></canvas></div>
+    {% else %}<div class="empty-state"><i class="bi bi-bar-chart"></i>{% trans 'لا توجد إيرادات شهرية بعد.' %}</div>{% endif %}
+  </div></div></div>
+  {% endif %}
+  <div class="col-12 {% if can_revenue %}col-lg-4{% endif %}"><div class="card h-100"><div class="card-body">
+    <h2 class="h6">{% trans 'توزيع حالات الأماكن' %}</h2>
+    {% if charts.distribution.has_data %}<div class="chart-box"><canvas id="cDist"></canvas></div>
+    {% else %}<div class="empty-state"><i class="bi bi-pie-chart"></i>{% trans 'لا توجد أماكن بعد.' %}</div>{% endif %}
+  </div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-8"><div class="card h-100"><div class="card-body">
+    <h2 class="h6">{% trans 'آخر العمليات' %}</h2>
+    {% for a, icon in recent %}<div class="activity-row"><span class="stat-icon tone-secondary"><i class="bi {{ icon }}"></i></span>
+      <div class="flex-grow-1 min-w-0"><div><strong>{{ a.get_action_display }}</strong> <span class="text-muted" dir="auto">— {{ a.details|truncatechars:90 }}</span></div>
+      <div class="text-muted" style="font-size:.74rem">{{ a.user|default:"—" }} · <bdi>{{ a.created_at|date:"Y-m-d H:i" }}</bdi></div></div></div>
+    {% empty %}<div class="empty-state"><i class="bi bi-activity"></i>{% trans 'لا توجد عمليات بعد.' %}</div>{% endfor %}
+  </div></div></div>
+  <div class="col-12 col-lg-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h6">{% trans 'سعر الصرف الحالي' %}</h2>
+    {% if rate %}<div class="stat-value">1 {% trans 'دولار أمريكي' %}</div><div class="stat-value" style="font-size:1.3rem">= <bdi>{{ rate.rate|rate_num }}</bdi> {% trans 'ليرة سورية' %}</div>
+    <div class="stat-sub mb-3">{% trans 'آخر تحديث:' %} <bdi>{{ rate.created_at|date:"Y-m-d H:i" }}</bdi>{% if rate.created_by %} · {{ rate.created_by }}{% endif %}</div>
+    {% else %}<div class="text-danger mb-3">{% trans 'لم يتم تحديد سعر الصرف بعد.' %}</div>{% endif %}
+    <a class="btn btn-outline-primary btn-sm" href="{% url 'currency' %}"><i class="bi bi-currency-exchange"></i> {% if perms.core.manage_exchange_rate %}{% trans 'تعديل / تحويل العملات' %}{% else %}{% trans 'تحويل العملات' %}{% endif %}</a>
+  </div></div></div>
+</div>
+{{ charts|json_script:"chart-data" }}
+{% endblock %}
+{% block scripts %}{% load static %}
+<script src="{% static 'vendor/chart.umd.js' %}"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

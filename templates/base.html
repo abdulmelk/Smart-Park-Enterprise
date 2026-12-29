@@ -1,0 +1,61 @@
+{% load core_tags %}{% load static i18n %}{% get_current_language as LANG %}{% get_current_language_bidi as BIDI %}<!doctype html>
+<html lang="{{ LANG }}" dir="{% if BIDI %}rtl{% else %}ltr{% endif %}" data-bs-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SmartPark{% endblock %} | SmartPark Enterprise</title>
+<script>
+/* Early theme init (UI 1.2): runs synchronously before the CSS links to avoid a theme flash.
+   A stored sp-theme choice (light|dark) wins; otherwise follow the OS preference; fallback: light. */
+(function(){try{var t=localStorage.getItem('sp-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-bs-theme',t);}catch(e){document.documentElement.setAttribute('data-bs-theme','light');}})();
+</script>
+<link rel="stylesheet" href="{% static 'vendor/fonts.css' %}">
+<link rel="stylesheet" href="{% if BIDI %}{% static 'vendor/bootstrap.rtl.min.css' %}{% else %}{% static 'vendor/bootstrap.min.css' %}{% endif %}">
+<link rel="stylesheet" href="{% static 'vendor/bootstrap-icons.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/app.css' %}?v=20261223-final-ui-fixes">
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="sp-shell">
+  <aside class="sp-sidebar d-none d-lg-flex">{% include "partials/nav.html" %}</aside>
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="navOff" style="width:270px">
+    <div class="offcanvas-body p-2"><div class="sp-sidebar">{% include "partials/nav.html" with mobile=True %}</div></div>
+  </div>
+  <div class="sp-main">
+    <header class="sp-top">
+      <button class="chip d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#navOff" aria-label="menu"><i class="bi bi-list"></i></button>
+      <nav class="grow sp-crumbs" aria-label="breadcrumb">
+        <a href="{% url 'dashboard' %}">{% trans 'الرئيسية' %}</a>{% for label, url in breadcrumbs %} <span class="mx-1">/</span> {% if url %}<a href="{{ url }}">{{ label }}</a>{% else %}<span class="text-dark">{{ label }}</span>{% endif %}{% endfor %}
+      </nav>
+      <a class="chip" href="{% url 'currency' %}" title="{% trans 'أسعار الصرف' %}">
+        <i class="bi bi-currency-exchange"></i>
+        {% if exchange_rate %}<span>1 {% trans 'دولار أمريكي' %} = <bdi>{{ exchange_rate.rate|rate_num }}</bdi> {% trans 'ليرة سورية' %}</span>{% else %}<span class="text-danger">{% trans 'سعر الصرف غير محدد' %}</span>{% endif %}
+      </a>
+      {% if perms.core.view_sessions %}<a href="{% url 'sessions_active' %}?status=pending_payment" class="chip" title="{% trans 'جلسات بانتظار الدفع' %}"><i class="bi bi-bell"></i>{% if pending_payments %}<span class="pill pill-danger">{{ pending_payments }}</span>{% endif %}</a>{% endif %}
+      <button type="button" class="chip" id="themeToggle" data-no-loading aria-pressed="false" aria-label="{% trans 'تبديل المظهر بين الفاتح والداكن' %}" title="{% trans 'تبديل المظهر بين الفاتح والداكن' %}"><i class="bi bi-moon-stars" aria-hidden="true"></i></button>
+      {% include "partials/lang.html" %}
+      <div class="dropdown">
+        <button class="chip dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i> {{ user.get_full_name|default:user.username }}</button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><span class="dropdown-item-text small text-muted">{% for g in user.groups.all %}{{ g.name|role_label }}{% endfor %}</span></li>
+          <li><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="dropdown-item" type="submit" data-no-loading>{% trans 'تسجيل الخروج' %}</button></form></li>
+        </ul>
+      </div>
+    </header>
+    <main>
+      <div aria-live="polite">{% for m in messages %}<div class="alert alert-{{ m.tags|default:'info' }} alert-dismissible fade show d-flex align-items-start gap-2" {% if m.tags != 'danger' and m.tags != 'error' %}data-autoclose{% endif %} role="alert">
+        <i class="bi {% if m.tags == 'success' %}bi-check-circle-fill{% elif m.tags == 'danger' or m.tags == 'error' %}bi-x-octagon-fill{% elif m.tags == 'warning' %}bi-exclamation-triangle-fill{% else %}bi-info-circle-fill{% endif %}"></i>
+        <div class="flex-grow-1">{{ m }}</div><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="close"></button></div>{% endfor %}</div>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% else %}{% block anon %}{% endblock %}{% endif %}
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:20px">
+  <div class="modal-body p-4"><div class="d-flex gap-3"><span class="stat-icon tone-warning" id="confirmIcon" style="width:42px;height:42px;font-size:1.2rem"><i class="bi bi-question-lg"></i></span>
+    <div><h2 class="h6 mb-1" id="confirmTitle">{% trans 'تأكيد العملية' %}</h2><p class="mb-0 text-muted" id="confirmMessage"></p></div></div></div>
+  <div class="modal-footer border-0 pt-0"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% trans 'تراجع' %}</button><button type="button" class="btn btn-primary" id="confirmOk" data-no-loading>{% trans 'تأكيد' %}</button></div>
+</div></div></div>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

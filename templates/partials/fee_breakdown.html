@@ -1,0 +1,16 @@
+{% load i18n %}{% load core_tags %}
+<div class="fee-breakdown">
+  <div class="fb-row"><span>{% trans 'مدة الوقوف' %}</span><strong>{{ bd.minutes }} {% trans 'دقيقة' %}</strong></div>
+  <div class="fb-row"><span>{% trans 'فترة السماح' %}</span><span>{{ bd.grace }} {% trans 'دقيقة' %}</span></div>
+  {% if bd.within_grace %}
+    <div class="fb-note">{% trans 'ضمن فترة السماح: لا توجد رسوم.' %}</div>
+  {% else %}
+    <div class="fb-row"><span>{% trans 'سعر الساعة' %}</span><span>{{ bd.hourly|money }}</span></div>
+    {% if bd.full_days %}<div class="fb-row"><span>{{ bd.full_days }} × {% trans 'سعر اليوم الكامل' %}</span><span>{{ bd.daily|money }}</span></div>{% endif %}
+    {% if bd.remainder_hours %}<div class="fb-row"><span>{{ bd.remainder_hours }} × {% trans 'ساعة (كل ساعة بدأت تُحسب كاملة)' %}</span><span>{{ bd.remainder_cost|money }}</span></div>
+      {% if bd.capped %}<div class="fb-note">{% trans 'طُبّق السقف اليومي على ساعات اليوم الأخير.' %}</div>{% endif %}{% endif %}
+    {% if bd.minimum_applied %}<div class="fb-row"><span>{% trans 'الحد الأدنى للرسوم' %}</span><span>{{ bd.minimum|money }}</span></div>
+      <div class="fb-note">{% trans 'طُبّق الحد الأدنى لأن المجموع أقل منه.' %}</div>{% endif %}
+  {% endif %}
+  <div class="fb-row fb-total"><span>{% trans 'الرسوم المستحقة' %}</span><strong>{{ bd.fee|money }}</strong></div>
+</div>

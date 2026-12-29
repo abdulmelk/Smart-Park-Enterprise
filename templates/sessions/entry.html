@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% load i18n %}{% load static %}
+{% block title %}{% trans 'تسجيل دخول سيارة' %}{% endblock %}
+{% block content %}
+<h1 class="mb-3">{% trans 'تسجيل دخول سيارة' %}</h1>
+<div class="card mb-3"><div class="card-body">
+  <div class="entry-step"><span class="num">1</span><strong>{% trans 'البحث عن السيارة برقم اللوحة' %}</strong></div>
+  <form method="get" class="row g-2"><div class="col-12 col-md-6"><input name="plate" value="{{ plate }}" class="form-control ltr plate-search-input" placeholder="{% trans 'رقم اللوحة' %}" autofocus autocomplete="off"></div>
+    {% if selected_space %}<input type="hidden" name="space" value="{{ selected_space }}">{% endif %}
+    <div class="col-auto"><button class="btn btn-primary" type="submit" data-no-loading><i class="bi bi-search"></i> {% trans 'بحث' %}</button></div></form>
+  {% if searched %}{% if vehicle %}
+    <div class="customer-card surface-soft mt-3 p-3 rounded-4"><span class="avatar"><i class="bi bi-person"></i></span>
+      <div><div class="fw-semibold">{{ vehicle.customer.full_name }}</div>
+        <div class="small text-muted"><bdi>{{ vehicle.customer.phone }}</bdi> · <span class="ltr">{{ vehicle.plate_number }}</span> · {{ vehicle.get_vehicle_type_display }}{% if vehicle.color %} · {{ vehicle.color }}{% endif %}</div></div></div>
+    {% if open_session %}<div class="alert alert-warning mt-3 mb-0"><i class="bi bi-exclamation-triangle"></i> {% trans 'هذه السيارة لديها جلسة مفتوحة بالفعل ولا يمكن تسجيل دخول جديد لها.' %} <a href="{% url 'session_detail' open_session.pk %}">{% trans 'عرض الجلسة' %}</a></div>{% endif %}
+    {% for r, convertible in vehicle_reservations %}{% if forloop.first %}<div class="alert alert-info mt-3 mb-0"><strong>{% trans 'لهذه السيارة حجوزات قائمة:' %}</strong>{% endif %}
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2"><span>{{ r.parking_space }} — <bdi>{{ r.start_time|date:"Y-m-d H:i" }}</bdi> → <bdi>{{ r.end_time|date:"Y-m-d H:i" }}</bdi></span>
+        {% if convertible and not open_session %}<form method="post" action="{% url 'reservation_convert' r.pk %}" data-confirm="{% trans 'تحويل الحجز إلى جلسة وقوف الآن؟' %}">{% csrf_token %}<button class="btn btn-sm btn-success" type="submit"><i class="bi bi-arrow-repeat"></i> {% trans 'تحويل الحجز إلى جلسة' %}</button></form>{% endif %}</div>{% if forloop.last %}</div>{% endif %}{% endfor %}
+  {% else %}<div class="alert alert-danger mt-3 mb-0"><i class="bi bi-x-circle"></i> {% trans 'السيارة غير مسجلة. يرجى تسجيلها أولًا عبر مدير النظام.' %} {% if perms.core.manage_customers %}<a href="{% url 'vehicle_create' %}">{% trans 'تسجيل سيارة' %}</a>{% endif %}</div>{% endif %}{% endif %}
+</div></div>
+
+{% if vehicle and not open_session %}
+<form method="post" id="entryForm" data-confirm="{% trans 'تأكيد تسجيل الدخول؟' %}">{% csrf_token %}
+  <input type="hidden" name="plate_number" value="{{ plate }}">
+  <div class="card mb-3"><div class="card-body">
+    <div class="entry-step"><span class="num">2</span><strong>{% trans 'اختيار المكان وتأكيد الدخول' %}</strong></div>
+    {% if form.errors %}<div class="alert alert-danger">{% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}{% for f in form %}{% for e in f.errors %}<div>{{ e }}</div>{% endfor %}{% endfor %}</div>{% endif %}
+    <div class="d-flex flex-wrap gap-2 mb-3"><span class="small text-muted align-self-center">{% trans 'الموقف' %}:</span>
+      <a class="legend-chip {% if not facility_id %}active{% endif %}" href="?plate={{ plate }}">{% trans 'الكل' %}</a>
+      {% for f in facilities %}<a class="legend-chip {% if facility_id == f.pk %}active{% endif %}" href="?plate={{ plate }}&facility={{ f.pk }}{% if selected_space %}&space={{ selected_space }}{% endif %}">{{ f.name }}</a>{% endfor %}</div>
+    {% for g in groups %}<div class="mb-3"><div class="small fw-semibold mb-2">{{ g.facility }} / {{ g.level }} / {{ g.zone }}</div>
+      <div class="space-pick">{% for it in g.items %}<label><input type="radio" name="parking_space" value="{{ it.space.pk }}" data-label="{{ it.space }}" data-status="{{ it.space.get_status_display }}"{% if not it.selectable %} disabled{% endif %}{% if selected_space == it.space.pk %} checked{% endif %}>
+        <span class="opt st-{{ it.space.status }}">{{ it.space.space_number }}<small>{% if it.reserved %}{% if it.mine %}{% trans 'محجوز لك' %}{% else %}{{ it.space.get_status_display }}{% endif %}{% else %}{{ it.space.get_space_type_display }}{% endif %}</small></span></label>{% endfor %}</div></div>
+    {% empty %}<div class="empty-state"><i class="bi bi-p-square"></i>{% trans 'لا توجد أماكن متاحة حاليًا.' %}</div>{% endfor %}
+    <div id="entrySummary" class="alert alert-secondary d-none"><div><strong>{% trans 'ملخص قبل التأكيد' %}</strong></div>
+      <div>{% trans 'السيارة' %}: <span class="ltr">{{ vehicle.plate_number }}</span> — {{ vehicle.customer.full_name }}</div>
+      <div>{% trans 'المكان' %}: <strong id="sumSpace"></strong> · {% trans 'الحالة' %}: <span id="sumStatus"></span></div></div>
+    <button class="btn btn-primary" type="submit" id="entrySubmit" disabled><i class="bi bi-box-arrow-in-right"></i> {% trans 'تأكيد تسجيل الدخول' %}</button>
+  </div></div>
+</form>{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/entry.js' %}"></script>{% endblock %}

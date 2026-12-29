@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}{% block title %}{{ object.invoice_number }}{% endblock %}{% load core_tags %}
+{% block content %}
+{% with s=object.payment.parking_session %}
+<div class="no-print mb-3"><button class="btn btn-primary" onclick="window.print()" data-no-loading><i class="bi bi-printer"></i> {% trans 'طباعة' %}</button></div>
+<div class="card" style="max-width:720px"><div class="card-body p-4">
+  <div class="d-flex justify-content-between border-bottom pb-3 mb-3"><div><h1 class="h4 mb-0">{% trans 'فاتورة' %}</h1><div class="text-muted">SmartPark Enterprise</div></div>
+    <div class="text-end"><div class="fw-bold ltr">{{ object.invoice_number }}</div><div class="small text-muted"><bdi>{{ object.issue_date|date:"Y-m-d" }}</bdi></div></div></div>
+  <div class="mb-3"><strong>{% trans 'العميل:' %}</strong> {{ object.customer.full_name }} — {{ object.customer.phone }}</div>
+  <table class="table"><tbody>
+    <tr><th>{% trans 'السيارة' %}</th><td class="ltr">{{ s.vehicle.plate_number }}</td></tr>
+    <tr><th>{% trans 'المكان' %}</th><td>{{ s.parking_space }} ({{ s.parking_space.facility }})</td></tr>
+    <tr><th>{% trans 'الدخول' %}</th><td><bdi>{{ s.entry_time|date:"Y-m-d H:i" }}</bdi></td></tr>
+    <tr><th>{% trans 'الخروج' %}</th><td><bdi>{{ s.exit_time|date:"Y-m-d H:i" }}</bdi></td></tr>
+    <tr><th>{% trans 'مرجع الدفع' %}</th><td class="ltr">{{ object.payment.reference_number }} ({{ object.payment.get_payment_method_display }})</td></tr>
+  </tbody></table>
+  <div class="d-flex justify-content-between fs-4 border-top pt-3"><span>{% trans 'الإجمالي' %}</span><strong>{{ object.total_amount|money_usd:object.total_usd }}</strong></div>
+</div></div>
+{% endwith %}
+{% endblock %}
